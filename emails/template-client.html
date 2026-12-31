@@ -1,0 +1,113 @@
+<!--
+  Template CLIENT — Les Clés d'Agathé
+  À coller tel quel dans l'éditeur "Code" d'un template EmailJS.
+  Destinataire : réglez le champ "To Email" du template EmailJS sur {{email}}.
+  Variables utilisées : {{subject}} {{type_demande}} {{nom}} {{contact}} {{email}}
+  {{quartier}} {{type_bien}} {{capacite}} {{periode}} {{revenus_nets_estimes}}
+  {{villa}} {{extra}} {{prix}}
+-->
+<!doctype html>
+<html lang="fr">
+  <body style="margin:0;padding:0;background-color:#FAF8F5;font-family:Georgia,'Times New Roman',serif;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#FAF8F5;padding:32px 16px;">
+      <tr>
+        <td align="center">
+          <table role="presentation" width="100%" style="max-width:560px;" cellpadding="0" cellspacing="0">
+
+            <!-- Bandeau en-tête -->
+            <tr>
+              <td style="background-color:#0F1E2E;border-radius:16px 16px 0 0;padding:36px 32px;text-align:center;">
+                <div style="font-family:Georgia,serif;color:#C88A55;font-size:14px;letter-spacing:4px;text-transform:uppercase;">
+                  Les Clés d'Agathé
+                </div>
+                <div style="font-family:Georgia,serif;color:#FAF8F5;font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:0.6;margin-top:6px;">
+                  Conciergerie privée — Cap d'Agde
+                </div>
+              </td>
+            </tr>
+
+            <!-- Corps -->
+            <tr>
+              <td style="background-color:#FAF8F5;padding:36px 32px;">
+
+                <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 auto 20px;">
+                  <tr>
+                    <td style="background-color:#5A6E5822;border-radius:999px;padding:7px 16px;font-family:Arial,sans-serif;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#5A6E58;font-weight:bold;">
+                      Demande bien reçue
+                    </td>
+                  </tr>
+                </table>
+
+                <h1 style="font-family:Georgia,serif;font-size:24px;color:#0F1E2E;margin:0 0 12px;text-align:center;">
+                  Merci, {{nom}}
+                </h1>
+                <p style="font-family:Arial,sans-serif;font-size:14px;color:#0F1E2E99;line-height:1.6;text-align:center;margin:0 0 28px;">
+                  Votre demande a été transmise à notre conciergerie.<br />
+                  Un conseiller revient vers vous sous 24h.
+                </p>
+
+                <!-- Carte filet doré -->
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#FFFFFF;border:1px solid #C88A55;border-radius:12px;">
+                  <tr>
+                    <td style="padding:28px;">
+                      <p style="font-family:Arial,sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#0F1E2E66;margin:0 0 16px;">
+                        Récapitulatif
+                      </p>
+                      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-family:Arial,sans-serif;font-size:14px;color:#0F1E2E;">
+                        <tr>
+                          <td style="padding:8px 0;color:#0F1E2E99;width:50%;">Quartier</td>
+                          <td style="padding:8px 0;font-weight:bold;text-align:right;">{{quartier}}</td>
+                        </tr>
+                        <tr>
+                          <td style="padding:8px 0;border-top:1px solid #E5DEC9;color:#0F1E2E99;">Type de bien</td>
+                          <td style="padding:8px 0;border-top:1px solid #E5DEC9;font-weight:bold;text-align:right;">{{type_bien}}</td>
+                        </tr>
+                        <tr>
+                          <td style="padding:8px 0;border-top:1px solid #E5DEC9;color:#0F1E2E99;">Période</td>
+                          <td style="padding:8px 0;border-top:1px solid #E5DEC9;font-weight:bold;text-align:right;">{{periode}}</td>
+                        </tr>
+                        <tr>
+                          <td style="padding:10px 0 0;border-top:1px solid #E5DEC9;color:#0F1E2E99;">Revenus nets estimés</td>
+                          <td style="padding:10px 0 0;border-top:1px solid #E5DEC9;font-weight:bold;text-align:right;color:#C88A55;font-size:16px;">{{revenus_nets_estimes}}</td>
+                        </tr>
+                        <tr>
+                          <td style="padding:8px 0;border-top:1px solid #E5DEC9;color:#0F1E2E99;">Villa</td>
+                          <td style="padding:8px 0;border-top:1px solid #E5DEC9;font-weight:bold;text-align:right;">{{villa}}</td>
+                        </tr>
+                        <tr>
+                          <td style="padding:8px 0;border-top:1px solid #E5DEC9;color:#0F1E2E99;">Extra réservé</td>
+                          <td style="padding:8px 0;border-top:1px solid #E5DEC9;font-weight:bold;text-align:right;">{{extra}}</td>
+                        </tr>
+                        <tr>
+                          <td style="padding:8px 0;border-top:1px solid #E5DEC9;color:#0F1E2E99;">Prix</td>
+                          <td style="padding:8px 0;border-top:1px solid #E5DEC9;font-weight:bold;text-align:right;color:#C88A55;">{{prix}}</td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+                </table>
+
+                <p style="font-family:Georgia,serif;font-style:italic;font-size:14px;color:#0F1E2E99;text-align:center;margin:28px 0 0;">
+                  "Nous prenons soin de résidences qu'on nous confie,<br />pour des voyageurs qu'on choisit."
+                </p>
+              </td>
+            </tr>
+
+            <!-- Signature -->
+            <tr>
+              <td style="background-color:#0F1E2E;border-radius:0 0 16px 16px;padding:24px 32px;text-align:center;">
+                <p style="font-family:Georgia,serif;font-size:13px;color:#C88A55;margin:0 0 4px;">
+                  Valérie
+                </p>
+                <p style="font-family:Arial,sans-serif;font-size:11px;color:#FAF8F599;margin:0;letter-spacing:1px;">
+                  Fondatrice — Les Clés d'Agathé, Cap d'Agde
+                </p>
+              </td>
+            </tr>
+
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

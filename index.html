@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0F1E2E" />
+
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Clés d'Agathé" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <title>Les Clés d'Agathé — Conciergerie Privée & Gestion Airbnb au Cap d'Agde</title>
+    <meta
+      name="description"
+      content="Conciergerie haut de gamme au Cap d'Agde (Mont Saint-Martin, La Conque, Richelieu, Rochelongue, Le Port). Gestion intégrale 25% HT, encaissement direct propriétaire, intendance 7j/7. Estimez vos revenus en ligne."
+    />
+    <link rel="canonical" href="https://valerieszkolnik.github.io/les-cles-dagathe/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="Les Clés d'Agathé" />
+    <meta property="og:url" content="https://valerieszkolnik.github.io/les-cles-dagathe/" />
+    <meta
+      property="og:title"
+      content="Les Clés d'Agathé — Conciergerie Privée & Gestion Airbnb au Cap d'Agde"
+    />
+    <meta
+      property="og:description"
+      content="Conciergerie haut de gamme au Cap d'Agde (Mont Saint-Martin, La Conque, Richelieu, Rochelongue, Le Port). Gestion intégrale 25% HT, encaissement direct propriétaire, intendance 7j/7. Estimez vos revenus en ligne."
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "RealEstateAgent",
+        "additionalType": "https://schema.org/LocalBusiness",
+        "name": "Les Clés d'Agathé",
+        "description": "Conciergerie privée et gestion locative haut de gamme au Cap d'Agde : sélection rigoureuse des voyageurs, intendance 7j/7, encaissement direct propriétaire.",
+        "url": "https://valerieszkolnik.github.io/les-cles-dagathe/",
+        "telephone": "+33467000000",
+        "priceRange": "€€€",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Cap d'Agde",
+          "addressRegion": "Occitanie",
+          "postalCode": "34300",
+          "addressCountry": "FR"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 43.2775,
+          "longitude": 3.5085
+        },
+        "areaServed": [
+          { "@type": "Place", "name": "Cap d'Agde" },
+          { "@type": "Place", "name": "Agde" },
+          { "@type": "Place", "name": "Le Grau-d'Agde" },
+          { "@type": "Place", "name": "La Tamarissière" },
+          { "@type": "Place", "name": "Marseillan-Plage" }
+        ]
+      }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    <script type="module">
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker
+            .register(`${import.meta.env.BASE_URL}sw.js`)
+            .catch(() => {})
+        })
+      }
+    </script>
+  </body>
+</html>
