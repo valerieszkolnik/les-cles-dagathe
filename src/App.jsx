@@ -10,6 +10,7 @@ import Testimonials from './components/Testimonials'
 import TrustSection from './components/TrustSection'
 import ConciergeTiers from './components/ConciergeTiers'
 import JoinCollection from './components/JoinCollection'
+import Footer from './components/Footer'
 import GuestSpace from './components/guest/GuestSpace'
 import OwnerSpace from './components/owner/OwnerSpace'
 
@@ -40,6 +41,7 @@ export default function App() {
       <TrustSection />
       <ConciergeTiers />
       <JoinCollection />
+      <Footer />
     </div>
   )
 }

@@ -493,3 +493,16 @@ export const TESTIMONIALS = [
       "L'application mobile a rendu chaque échange d'une fluidité remarquable, du code d'accès jusqu'aux extras réservés en un clic.",
   },
 ]
+
+export const SEO_SECTORS = [
+  'Mont Saint-Martin',
+  'Falaises de la Conque',
+  'Plage Richelieu',
+  'Rochelongue',
+  'Le Port & Marinas',
+  "Le Grau-d'Agde",
+  'Marseillan-Plage',
+]
+
+export const SEO_FOOTER_TEXT =
+  "Les Clés d'Agathé accompagne propriétaires et voyageurs sur tout le littoral agathois : gestion locative saisonnière, intendance de villa avec piscine et conciergerie Airbnb haut de gamme, du Mont Saint-Martin à Marseillan-Plage."

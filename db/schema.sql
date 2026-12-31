@@ -6,6 +6,10 @@
 
 create extension if not exists pgcrypto;
 
+-- Les policies RLS ne suffisent pas seules : Postgres exige aussi les
+-- privilèges de base au niveau table pour le rôle "anon" (clé publique).
+grant usage on schema public to anon, authenticated;
+
 -- ------------------------------------------------------------
 -- 1. bookings_calendar — Calendrier propriétaire (séjours + blocages)
 -- ------------------------------------------------------------
@@ -39,6 +43,8 @@ create policy "bookings_calendar_delete"
   on public.bookings_calendar for delete
   to anon
   using (type = 'proprietaire');
+
+grant select, insert, delete on public.bookings_calendar to anon;
 
 -- Données de démonstration — Villa Saint-Martin (3 séjours voyageurs)
 insert into public.bookings_calendar (villa_slug, start_date, end_date, type, guest_label, net_amount)
@@ -84,6 +90,8 @@ create policy "stays_select"
   on public.stays for select
   to anon
   using (true);
+
+grant select on public.stays to anon;
 
 -- Démo : arrivée dans < 48h → codes visibles immédiatement
 insert into public.stays (access_code, villa_name, checkin, checkout, gate_code, wifi_name, wifi_pass, deposit_status)
@@ -142,6 +150,8 @@ create policy "owner_leads_insert"
   to anon
   with check (true);
 
+grant insert on public.owner_leads to anon;
+
 -- Pas de policy SELECT pour anon : les leads (données personnelles)
 -- ne sont pas lisibles publiquement, uniquement via le dashboard Supabase.
 
@@ -166,5 +176,7 @@ create policy "extra_requests_insert"
   on public.extra_requests for insert
   to anon
   with check (true);
+
+grant insert on public.extra_requests to anon;
 
 -- Pas de policy SELECT pour anon : mêmes raisons que owner_leads.
