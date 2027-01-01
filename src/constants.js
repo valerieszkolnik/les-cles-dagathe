@@ -1,4 +1,5 @@
 export const BRAND_NAME = "Les Clés d'Agathé"
+export const CONTACT_EMAIL = "contact@lesclesdagathe.fr"
 
 export const EMAILJS_CONFIG = {
   serviceId: "service_623ltbh",
