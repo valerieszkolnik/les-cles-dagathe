@@ -316,6 +316,9 @@ export default function RevenueSimulator({ initialNeighborhoodId }) {
                     {submitting && <Loader2 size={16} className="animate-spin" />}
                     {submitting ? t('simulator.submitting') : t('simulator.submit')}
                   </button>
+                  <p className="text-center text-xs font-medium text-olive">
+                    {t('simulator.reassurance')}
+                  </p>
                 </form>
               )}
             </div>

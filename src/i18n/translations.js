@@ -43,7 +43,9 @@ export const TRANSLATIONS = {
       phonePlaceholder: 'Téléphone',
       emailPlaceholder: 'Email',
       formError: 'Une erreur est survenue, merci de réessayer.',
-      submit: 'Être recontacté',
+      submit: 'Recevoir mon étude détaillée & mon audit offert',
+      reassurance:
+        '✓ Audit sur place & shooting photo offerts • Sans engagement • Réponse sous 2h',
       submitting: 'Envoi en cours…',
       confirmedBadge: 'Demande transmise',
       confirmedThanks: 'Merci,',
@@ -515,6 +517,25 @@ export const TRANSLATIONS = {
         copyrightSuffix: "Conciergerie privée, Cap d'Agde",
       },
     },
+    quickCallback: {
+      floatingLabel: 'Rappel 2h',
+      title: 'Rappel Express',
+      subtitle: 'Laissez-nous votre numéro, on vous rappelle.',
+      slotLabel: 'Créneau souhaité',
+      slots: {
+        asap: 'Dès que possible',
+        midday: '12h – 14h',
+        evening: '18h – 20h',
+      },
+      submit: 'Être rappelé',
+      sending: 'Envoi en cours…',
+      close: 'Fermer',
+      confirmed: 'Merci, nous vous rappelons très vite !',
+    },
+    conversionBanner: {
+      title: 'Vous possédez une villa ou un appartement vue mer au Cap d\'Agde ?',
+      callLabel: 'Appeler directement',
+    },
   },
 
   en: {
@@ -555,7 +576,9 @@ export const TRANSLATIONS = {
       phonePlaceholder: 'Phone',
       emailPlaceholder: 'Email',
       formError: 'Something went wrong, please try again.',
-      submit: 'Request a callback',
+      submit: 'Get my detailed report & free audit',
+      reassurance:
+        '✓ Free on-site audit & photo shoot • No commitment • Reply within 2h',
       submitting: 'Sending…',
       confirmedBadge: 'Request sent',
       confirmedThanks: 'Thank you,',
@@ -1026,6 +1049,25 @@ export const TRANSLATIONS = {
         copyrightSuffix: "Private concierge, Cap d'Agde",
       },
     },
+    quickCallback: {
+      floatingLabel: 'Callback in 2h',
+      title: 'Express Callback',
+      subtitle: "Leave us your number, we'll call you back.",
+      slotLabel: 'Preferred time',
+      slots: {
+        asap: 'As soon as possible',
+        midday: '12pm – 2pm',
+        evening: '6pm – 8pm',
+      },
+      submit: 'Request a callback',
+      sending: 'Sending…',
+      close: 'Close',
+      confirmed: "Thank you, we'll call you back shortly!",
+    },
+    conversionBanner: {
+      title: 'Do you own a villa or sea-view apartment in Cap d\'Agde?',
+      callLabel: 'Call us directly',
+    },
   },
 
   de: {
@@ -1066,7 +1108,9 @@ export const TRANSLATIONS = {
       phonePlaceholder: 'Telefon',
       emailPlaceholder: 'E-Mail',
       formError: 'Ein Fehler ist aufgetreten, bitte versuchen Sie es erneut.',
-      submit: 'Rückruf anfordern',
+      submit: 'Meine detaillierte Analyse & kostenlosen Audit erhalten',
+      reassurance:
+        '✓ Kostenloser Vor-Ort-Audit & Fotoshooting • Unverbindlich • Antwort innerhalb von 2 Std.',
       submitting: 'Wird gesendet…',
       confirmedBadge: 'Anfrage gesendet',
       confirmedThanks: 'Vielen Dank,',
@@ -1535,6 +1579,25 @@ export const TRANSLATIONS = {
       footer: {
         copyrightSuffix: "Private Concierge, Cap d'Agde",
       },
+    },
+    quickCallback: {
+      floatingLabel: 'Rückruf in 2 Std.',
+      title: 'Express-Rückruf',
+      subtitle: 'Hinterlassen Sie uns Ihre Nummer, wir rufen Sie zurück.',
+      slotLabel: 'Gewünschter Zeitraum',
+      slots: {
+        asap: 'So schnell wie möglich',
+        midday: '12–14 Uhr',
+        evening: '18–20 Uhr',
+      },
+      submit: 'Rückruf anfordern',
+      sending: 'Wird gesendet…',
+      close: 'Schließen',
+      confirmed: 'Vielen Dank, wir rufen Sie in Kürze zurück!',
+    },
+    conversionBanner: {
+      title: 'Besitzen Sie eine Villa oder Meerblick-Wohnung in Cap d\'Agde?',
+      callLabel: 'Direkt anrufen',
     },
   },
 }

@@ -12,11 +12,41 @@ import ConciergeTiers from './components/ConciergeTiers'
 import JoinCollection from './components/JoinCollection'
 import Footer from './components/Footer'
 import BottomTabBar from './components/BottomTabBar'
+import QuickCallbackWidget from './components/QuickCallbackWidget'
 import GuestSpace from './components/guest/GuestSpace'
 import OwnerSpace from './components/owner/OwnerSpace'
 import AdminSpace from './components/admin/AdminSpace'
 import NeighborhoodPage from './components/NeighborhoodPage'
-import { NEIGHBORHOOD_PAGES } from './constants'
+import { NEIGHBORHOOD_PAGES, GUEST_STAY } from './constants'
+import { useLanguage } from './i18n/LanguageContext'
+
+function ConversionBanner() {
+  const { t } = useLanguage()
+
+  return (
+    <section className="bg-midnight border-y-2 border-gold py-10 px-6">
+      <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+        <p className="font-serif text-xl md:text-2xl text-white">
+          {t('conversionBanner.title')}
+        </p>
+        <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0">
+          <a
+            href="#simulateur"
+            className="bg-gold hover:bg-gold/90 text-white text-sm font-semibold px-6 py-3 rounded-full transition-colors whitespace-nowrap"
+          >
+            {t('nav.ctaEstimate')}
+          </a>
+          <a
+            href={`tel:${GUEST_STAY.conciergePhone}`}
+            className="text-sm font-semibold text-gold hover:text-white transition-colors underline underline-offset-4 whitespace-nowrap"
+          >
+            {t('conversionBanner.callLabel')}
+          </a>
+        </div>
+      </div>
+    </section>
+  )
+}
 
 function getUrlParam(name) {
   if (typeof window === 'undefined') return null
@@ -113,11 +143,13 @@ export default function App() {
       <TrustSection />
       <ConciergeTiers />
       <JoinCollection />
+      <ConversionBanner />
       <Footer
         onAdminAccess={() => handleNavigate('admin')}
         onNeighborhoodAccess={handleOpenNeighborhood}
       />
       <BottomTabBar activeView={view} onNavigate={handleNavigate} />
+      <QuickCallbackWidget />
     </div>
   )
 }
