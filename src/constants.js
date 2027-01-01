@@ -506,3 +506,14 @@ export const SEO_SECTORS = [
 
 export const SEO_FOOTER_TEXT =
   "Les Clés d'Agathé accompagne propriétaires et voyageurs sur tout le littoral agathois : gestion locative saisonnière, intendance de villa avec piscine et conciergerie Airbnb haut de gamme, du Mont Saint-Martin à Marseillan-Plage."
+
+export const ADMIN_PIN = "34300"
+export const DEMO_OWNER_CODE = "PRO-MARTIN"
+
+export const CLEANING_CHECKLIST_ITEMS = [
+  { id: 'salon-sejour', label: 'Salon & Séjour' },
+  { id: 'piscine-plage', label: 'Piscine & Plage immergée' },
+  { id: 'terrasse-mer', label: 'Terrasse vue mer' },
+  { id: 'suite-parentale', label: 'Suite parentale' },
+  { id: 'cuisine-electromenagers', label: 'Cuisine & Électroménagers' },
+]

@@ -14,9 +14,16 @@ import Footer from './components/Footer'
 import BottomTabBar from './components/BottomTabBar'
 import GuestSpace from './components/guest/GuestSpace'
 import OwnerSpace from './components/owner/OwnerSpace'
+import AdminSpace from './components/admin/AdminSpace'
+
+function getInitialView() {
+  if (typeof window === 'undefined') return 'vitrine'
+  const hasStayLink = new URLSearchParams(window.location.search).has('sejour')
+  return hasStayLink ? 'guest' : 'vitrine'
+}
 
 export default function App() {
-  const [view, setView] = useState('vitrine')
+  const [view, setView] = useState(getInitialView)
 
   const handleNavigate = (nextView) => {
     setView(nextView)
@@ -41,6 +48,10 @@ export default function App() {
     )
   }
 
+  if (view === 'admin') {
+    return <AdminSpace onBack={() => handleNavigate('vitrine')} />
+  }
+
   return (
     <div className="min-h-screen bg-linen pb-20 md:pb-0">
       <Header
@@ -57,7 +68,7 @@ export default function App() {
       <TrustSection />
       <ConciergeTiers />
       <JoinCollection />
-      <Footer />
+      <Footer onAdminAccess={() => handleNavigate('admin')} />
       <BottomTabBar activeView={view} onNavigate={handleNavigate} />
     </div>
   )

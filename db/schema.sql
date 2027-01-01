@@ -177,6 +177,70 @@ create policy "extra_requests_insert"
   to anon
   with check (true);
 
-grant insert on public.extra_requests to anon;
+-- Lecture et validation/refus réservées à la Vue Admin (protégée par PIN côté app).
+drop policy if exists "extra_requests_select" on public.extra_requests;
+create policy "extra_requests_select"
+  on public.extra_requests for select
+  to anon
+  using (true);
 
--- Pas de policy SELECT pour anon : mêmes raisons que owner_leads.
+drop policy if exists "extra_requests_update" on public.extra_requests;
+create policy "extra_requests_update"
+  on public.extra_requests for update
+  to anon
+  using (true)
+  with check (true);
+
+grant select, insert, update on public.extra_requests to anon;
+
+-- ------------------------------------------------------------
+-- 5. properties — Annuaire biens ↔ code propriétaire (Espace Propriétaire)
+-- ------------------------------------------------------------
+create table if not exists public.properties (
+  villa_slug text primary key,
+  villa_name text not null,
+  location text not null default 'Cap d''Agde',
+  owner_code text not null unique,
+  created_at timestamptz not null default now()
+);
+
+alter table public.properties enable row level security;
+
+drop policy if exists "properties_select" on public.properties;
+create policy "properties_select"
+  on public.properties for select
+  to anon
+  using (true);
+
+grant select on public.properties to anon;
+
+insert into public.properties (villa_slug, villa_name, location, owner_code)
+values ('villa-saint-martin', 'Villa Saint-Martin', 'Cap d''Agde', 'PRO-MARTIN')
+on conflict (villa_slug) do update set owner_code = excluded.owner_code;
+
+-- ------------------------------------------------------------
+-- 6. cleaning_reports — Rapports ménage horodatés (checklist Admin)
+-- ------------------------------------------------------------
+create table if not exists public.cleaning_reports (
+  id uuid primary key default gen_random_uuid(),
+  villa_slug text not null default 'villa-saint-martin',
+  checklist jsonb not null,
+  note text,
+  created_at timestamptz not null default now()
+);
+
+alter table public.cleaning_reports enable row level security;
+
+drop policy if exists "cleaning_reports_select" on public.cleaning_reports;
+create policy "cleaning_reports_select"
+  on public.cleaning_reports for select
+  to anon
+  using (true);
+
+drop policy if exists "cleaning_reports_insert" on public.cleaning_reports;
+create policy "cleaning_reports_insert"
+  on public.cleaning_reports for insert
+  to anon
+  with check (true);
+
+grant select, insert on public.cleaning_reports to anon;

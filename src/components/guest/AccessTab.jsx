@@ -1,6 +1,14 @@
 import { useState } from 'react'
-import { Check, ChevronDown, Copy, Lock, ShieldCheck } from 'lucide-react'
+import { Check, ChevronDown, Clock, Copy, Lock, ShieldCheck } from 'lucide-react'
 import { ACCESS_CODES, QUICK_GUIDES } from '../../constants'
+
+const unlockFormatter = new Intl.DateTimeFormat('fr-FR', {
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+  hour: '2-digit',
+  minute: '2-digit',
+})
 
 function CodeCard({ label, value, masked }) {
   const [copied, setCopied] = useState(false)
@@ -22,9 +30,9 @@ function CodeCard({ label, value, masked }) {
       </p>
       <div className="flex items-center justify-between gap-3">
         {masked ? (
-          <span className="flex items-center gap-2 text-sm text-midnight/40 italic">
+          <span className="flex items-center gap-2 text-sm text-midnight/35 italic">
             <Lock size={14} />
-            Disponible à J-2 (48h avant l'arrivée)
+            Verrouillé jusqu'à J-2
           </span>
         ) : (
           <span className="font-serif text-xl text-midnight">{value}</span>
@@ -72,11 +80,12 @@ function GuideAccordion({ guide }) {
   )
 }
 
-export default function AccessTab({ stay, codesRevealed, loading }) {
+export default function AccessTab({ stay, codesRevealed, loading, unlockAt }) {
   const gateCode = stay?.gate_code || ACCESS_CODES.portal.value
   const wifiName = stay?.wifi_name
   const wifiPass = stay?.wifi_pass || ACCESS_CODES.wifi.value
   const depositStatus = stay?.deposit_status
+  const isMasked = !loading && !codesRevealed
 
   return (
     <div className="space-y-8">
@@ -87,16 +96,37 @@ export default function AccessTab({ stay, codesRevealed, loading }) {
         </div>
       )}
 
+      {isMasked && unlockAt && (
+        <div className="relative bg-midnight text-white rounded-2xl border border-gold/30 p-6 flex items-start gap-4">
+          <div className="w-10 h-10 rounded-full bg-gold/15 flex items-center justify-center shrink-0">
+            <Clock size={18} className="text-gold" />
+          </div>
+          <div>
+            <p className="text-xs uppercase tracking-wide text-gold font-semibold mb-1.5">
+              Codes d'accès — Sécurité J-2
+            </p>
+            <p className="text-sm text-white/80 leading-relaxed">
+              Pour votre sécurité, le code du portail et le Wi-Fi se déverrouillent
+              automatiquement{' '}
+              <span className="font-semibold text-white">
+                le {unlockFormatter.format(unlockAt)}
+              </span>{' '}
+              (48h avant votre arrivée).
+            </p>
+          </div>
+        </div>
+      )}
+
       <div className="grid sm:grid-cols-2 gap-4">
         <CodeCard
           label={ACCESS_CODES.portal.label}
           value={gateCode}
-          masked={!loading && !codesRevealed}
+          masked={isMasked}
         />
         <CodeCard
           label={wifiName ? `Code Wi-Fi (${wifiName})` : ACCESS_CODES.wifi.label}
           value={wifiPass}
-          masked={!loading && !codesRevealed}
+          masked={isMasked}
         />
       </div>
 

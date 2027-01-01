@@ -28,10 +28,17 @@ function formatStayDates(checkIn, checkOut) {
   )}`
 }
 
+function getStayCodeFromUrl() {
+  if (typeof window === 'undefined') return null
+  return new URLSearchParams(window.location.search).get('sejour')
+}
+
 export default function GuestSpace({ onBack }) {
   const [activeTab, setActiveTab] = useState('access')
   const [stay, setStay] = useState(null)
   const [loading, setLoading] = useState(true)
+
+  const accessCode = getStayCodeFromUrl() || DEFAULT_STAY_ACCESS_CODE
 
   useEffect(() => {
     let active = true
@@ -39,7 +46,7 @@ export default function GuestSpace({ onBack }) {
     supabase
       .from('stays')
       .select('*')
-      .eq('access_code', DEFAULT_STAY_ACCESS_CODE)
+      .eq('access_code', accessCode)
       .maybeSingle()
       .then(({ data }) => {
         if (active) {
@@ -51,7 +58,7 @@ export default function GuestSpace({ onBack }) {
     return () => {
       active = false
     }
-  }, [])
+  }, [accessCode])
 
   const villaName = stay?.villa_name || GUEST_STAY.propertyName
   const checkIn = stay?.checkin || GUEST_STAY.checkIn
@@ -62,6 +69,11 @@ export default function GuestSpace({ onBack }) {
     : null
   const codesRevealed =
     hoursUntilCheckin === null ? true : hoursUntilCheckin <= CHECKIN_CODE_REVEAL_HOURS
+  const unlockAt = stay
+    ? new Date(
+        new Date(stay.checkin).getTime() - CHECKIN_CODE_REVEAL_HOURS * 60 * 60 * 1000,
+      )
+    : null
 
   return (
     <div className="min-h-screen bg-linen">
@@ -127,7 +139,12 @@ export default function GuestSpace({ onBack }) {
 
         <div className="pb-20">
           {activeTab === 'access' && (
-            <AccessTab stay={stay} codesRevealed={codesRevealed} loading={loading} />
+            <AccessTab
+              stay={stay}
+              codesRevealed={codesRevealed}
+              loading={loading}
+              unlockAt={unlockAt}
+            />
           )}
           {activeTab === 'concierge' && <ConciergeTab villaName={villaName} />}
           {activeTab === 'addresses' && <AddressBookTab />}

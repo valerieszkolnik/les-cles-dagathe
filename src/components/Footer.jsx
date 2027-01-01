@@ -1,6 +1,6 @@
 import { BRAND_NAME, SEO_SECTORS, SEO_FOOTER_TEXT } from '../constants'
 
-export default function Footer() {
+export default function Footer({ onAdminAccess }) {
   return (
     <footer className="bg-midnight text-white/70 py-14">
       <div className="max-w-5xl mx-auto px-6">
@@ -21,9 +21,18 @@ export default function Footer() {
 
         <p className="text-sm leading-relaxed max-w-2xl mb-8">{SEO_FOOTER_TEXT}</p>
 
-        <p className="text-xs text-white/40">
-          © {new Date().getFullYear()} {BRAND_NAME} — Conciergerie privée, Cap d'Agde
-        </p>
+        <div className="flex items-center justify-between flex-wrap gap-3">
+          <p className="text-xs text-white/40">
+            © {new Date().getFullYear()} {BRAND_NAME} — Conciergerie privée, Cap d'Agde
+          </p>
+          <button
+            type="button"
+            onClick={onAdminAccess}
+            className="text-xs text-white/25 hover:text-white/50 transition-colors"
+          >
+            Accès Intendance
+          </button>
+        </div>
       </div>
     </footer>
   )
