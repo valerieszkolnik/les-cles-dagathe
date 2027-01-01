@@ -1,47 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://valerieszkolnik.github.io/les-cles-dagathe/</loc>
+    <loc>https://lesclesdagathe.fr/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://valerieszkolnik.github.io/les-cles-dagathe/#collection</loc>
+    <loc>https://lesclesdagathe.fr/#collection</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://valerieszkolnik.github.io/les-cles-dagathe/#simulateur</loc>
+    <loc>https://lesclesdagathe.fr/#simulateur</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://valerieszkolnik.github.io/les-cles-dagathe/#rejoindre</loc>
+    <loc>https://lesclesdagathe.fr/#rejoindre</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://valerieszkolnik.github.io/les-cles-dagathe/?quartier=mont-saint-martin</loc>
+    <loc>https://lesclesdagathe.fr/?quartier=mont-saint-martin</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://valerieszkolnik.github.io/les-cles-dagathe/?quartier=la-conque</loc>
+    <loc>https://lesclesdagathe.fr/?quartier=la-conque</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://valerieszkolnik.github.io/les-cles-dagathe/?quartier=richelieu</loc>
+    <loc>https://lesclesdagathe.fr/?quartier=richelieu</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://valerieszkolnik.github.io/les-cles-dagathe/?quartier=rochelongue</loc>
+    <loc>https://lesclesdagathe.fr/?quartier=rochelongue</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://valerieszkolnik.github.io/les-cles-dagathe/?quartier=le-port</loc>
+    <loc>https://lesclesdagathe.fr/?quartier=le-port</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>

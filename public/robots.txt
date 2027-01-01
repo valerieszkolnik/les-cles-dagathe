@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://valerieszkolnik.github.io/les-cles-dagathe/sitemap.xml
+Sitemap: https://lesclesdagathe.fr/sitemap.xml
