@@ -225,9 +225,13 @@ create table if not exists public.cleaning_reports (
   id uuid primary key default gen_random_uuid(),
   villa_slug text not null default 'villa-saint-martin',
   checklist jsonb not null,
+  photo_urls text[] not null default '{}',
   note text,
   created_at timestamptz not null default now()
 );
+
+alter table public.cleaning_reports
+  add column if not exists photo_urls text[] not null default '{}';
 
 alter table public.cleaning_reports enable row level security;
 
@@ -244,3 +248,22 @@ create policy "cleaning_reports_insert"
   with check (true);
 
 grant select, insert on public.cleaning_reports to anon;
+
+-- ------------------------------------------------------------
+-- 7. Storage — bucket "cleaning-photos" (rapport photo ménage)
+-- ------------------------------------------------------------
+insert into storage.buckets (id, name, public)
+values ('cleaning-photos', 'cleaning-photos', true)
+on conflict (id) do update set public = excluded.public;
+
+drop policy if exists "cleaning_photos_public_read" on storage.objects;
+create policy "cleaning_photos_public_read"
+  on storage.objects for select
+  to public
+  using (bucket_id = 'cleaning-photos');
+
+drop policy if exists "cleaning_photos_anon_upload" on storage.objects;
+create policy "cleaning_photos_anon_upload"
+  on storage.objects for insert
+  to anon
+  with check (bucket_id = 'cleaning-photos');

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Check, Loader2 } from 'lucide-react'
+import { Camera, Check, Loader2, X } from 'lucide-react'
 import { CLEANING_CHECKLIST_ITEMS } from '../../constants'
 import { supabase } from '../../lib/supabase'
 
@@ -15,6 +15,7 @@ export default function CleaningReportTab() {
   const [villaSlug, setVillaSlug] = useState('')
   const [checklistState, setChecklistState] = useState(initialChecklist)
   const [note, setNote] = useState('')
+  const [photos, setPhotos] = useState([])
   const [submitting, setSubmitting] = useState(false)
   const [published, setPublished] = useState(false)
   const [error, setError] = useState(false)
@@ -31,8 +32,31 @@ export default function CleaningReportTab() {
       })
   }, [])
 
+  useEffect(() => {
+    return () => {
+      photos.forEach((photo) => URL.revokeObjectURL(photo.previewUrl))
+    }
+  }, [photos])
+
   const toggleItem = (id) =>
     setChecklistState((s) => ({ ...s, [id]: !s[id] }))
+
+  const handlePhotosChange = (e) => {
+    const files = Array.from(e.target.files || [])
+    const newPhotos = files.map((file) => ({
+      file,
+      previewUrl: URL.createObjectURL(file),
+    }))
+    setPhotos((prev) => [...prev, ...newPhotos])
+    e.target.value = ''
+  }
+
+  const removePhoto = (index) => {
+    setPhotos((prev) => {
+      URL.revokeObjectURL(prev[index].previewUrl)
+      return prev.filter((_, i) => i !== index)
+    })
+  }
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -40,24 +64,41 @@ export default function CleaningReportTab() {
     setSubmitting(true)
     setError(false)
 
-    const checklist = CLEANING_CHECKLIST_ITEMS.map((item) => ({
-      id: item.id,
-      label: item.label,
-      ok: checklistState[item.id],
-    }))
+    try {
+      const photoUrls = []
+      for (const photo of photos) {
+        const path = `${villaSlug}/${Date.now()}-${photo.file.name}`
+        const { error: uploadError } = await supabase.storage
+          .from('cleaning-photos')
+          .upload(path, photo.file)
+        if (uploadError) throw uploadError
 
-    const { error: insertError } = await supabase.from('cleaning_reports').insert({
-      villa_slug: villaSlug,
-      checklist,
-      note: note || null,
-    })
+        const { data: publicData } = supabase.storage
+          .from('cleaning-photos')
+          .getPublicUrl(path)
+        photoUrls.push(publicData.publicUrl)
+      }
 
-    if (insertError) {
-      setError(true)
-    } else {
+      const checklist = CLEANING_CHECKLIST_ITEMS.map((item) => ({
+        id: item.id,
+        label: item.label,
+        ok: checklistState[item.id],
+      }))
+
+      const { error: insertError } = await supabase.from('cleaning_reports').insert({
+        villa_slug: villaSlug,
+        checklist,
+        photo_urls: photoUrls,
+        note: note || null,
+      })
+      if (insertError) throw insertError
+
       setPublished(true)
+    } catch {
+      setError(true)
+    } finally {
+      setSubmitting(false)
     }
-    setSubmitting(false)
   }
 
   if (published) {
@@ -76,6 +117,7 @@ export default function CleaningReportTab() {
             setPublished(false)
             setChecklistState(initialChecklist())
             setNote('')
+            setPhotos([])
           }}
           className="text-xs text-midnight/50 hover:text-midnight underline"
         >
@@ -132,6 +174,47 @@ export default function CleaningReportTab() {
             )
           })}
         </div>
+      </div>
+
+      <div>
+        <label className="block text-[11px] font-semibold uppercase tracking-[0.15em] text-midnight/60 mb-3">
+          Photos du contrôle
+        </label>
+
+        <label className="flex items-center justify-center gap-2 border border-dashed border-midnight/25 rounded-lg py-6 cursor-pointer hover:bg-linen/60 transition-colors">
+          <Camera size={18} className="text-gold" />
+          <span className="text-sm text-midnight/70 font-medium">
+            Ajouter des photos
+          </span>
+          <input
+            type="file"
+            accept="image/*"
+            multiple
+            onChange={handlePhotosChange}
+            className="hidden"
+          />
+        </label>
+
+        {photos.length > 0 && (
+          <div className="grid grid-cols-3 gap-2 mt-3">
+            {photos.map((photo, index) => (
+              <div key={photo.previewUrl} className="relative aspect-square">
+                <img
+                  src={photo.previewUrl}
+                  alt=""
+                  className="w-full h-full object-cover rounded-lg"
+                />
+                <button
+                  type="button"
+                  onClick={() => removePhoto(index)}
+                  className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-midnight text-white flex items-center justify-center"
+                >
+                  <X size={11} />
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       <div>
