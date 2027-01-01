@@ -1,18 +1,45 @@
 import { useState } from 'react'
 import { KeyRound, Menu, UserCog, X } from 'lucide-react'
 import { BRAND_NAME } from '../constants'
+import { useLanguage, SUPPORTED_LANGUAGES } from '../i18n/LanguageContext'
 import InstallAppButton from './InstallAppButton'
 
-const MOBILE_LINKS = [
-  { href: '#collection', label: 'Collection' },
-  { href: '#services-vip', label: 'Services VIP' },
-  { href: '#niveaux', label: '3 Niveaux' },
-  { href: '#simulateur', label: 'Simulateur' },
-  { href: '#faq', label: 'FAQ' },
-]
+function LanguageSwitcher({ className = '' }) {
+  const { lang, setLang } = useLanguage()
+
+  return (
+    <div
+      className={`flex items-center text-[11px] font-semibold tracking-wide text-midnight/40 ${className}`}
+    >
+      {SUPPORTED_LANGUAGES.map((code, index) => (
+        <span key={code} className="flex items-center">
+          {index > 0 && <span className="mx-1.5 text-midnight/20">|</span>}
+          <button
+            type="button"
+            onClick={() => setLang(code)}
+            className={`uppercase transition-colors ${
+              lang === code ? 'text-midnight' : 'hover:text-midnight/70'
+            }`}
+          >
+            {code}
+          </button>
+        </span>
+      ))}
+    </div>
+  )
+}
 
 export default function Header({ onGuestAccess, onOwnerAccess }) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const { t } = useLanguage()
+
+  const mobileLinks = [
+    { href: '#collection', label: t('nav.menuCollection') },
+    { href: '#services-vip', label: t('nav.menuServicesVip') },
+    { href: '#niveaux', label: t('nav.menuNiveaux') },
+    { href: '#simulateur', label: t('nav.menuSimulateur') },
+    { href: '#faq', label: t('nav.menuFaq') },
+  ]
 
   return (
     <header className="sticky top-0 z-50 bg-linen/90 backdrop-blur-sm border-b border-midnight/10">
@@ -23,21 +50,23 @@ export default function Header({ onGuestAccess, onOwnerAccess }) {
 
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-midnight/80">
           <a href="#services" className="hover:text-midnight transition-colors">
-            Services
+            {t('nav.services')}
           </a>
           <a href="#app" className="hover:text-midnight transition-colors">
-            L'App
+            {t('nav.app')}
           </a>
         </nav>
 
         <div className="flex items-center gap-3">
+          <LanguageSwitcher className="hidden sm:flex" />
+
           <button
             type="button"
             onClick={onGuestAccess}
             className="hidden sm:flex items-center gap-1.5 text-xs font-medium text-midnight/50 hover:text-midnight/80 transition-colors"
           >
             <KeyRound size={14} />
-            Accès Voyageur
+            {t('nav.guestAccess')}
           </button>
 
           <button
@@ -46,7 +75,7 @@ export default function Header({ onGuestAccess, onOwnerAccess }) {
             className="hidden sm:flex items-center gap-1.5 text-xs font-medium text-midnight/50 hover:text-midnight/80 transition-colors"
           >
             <UserCog size={14} />
-            Accès Propriétaire
+            {t('nav.ownerAccess')}
           </button>
 
           <InstallAppButton />
@@ -55,7 +84,7 @@ export default function Header({ onGuestAccess, onOwnerAccess }) {
             href="#simulateur"
             className="hidden sm:inline-block bg-gold hover:bg-gold/90 text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-colors shadow-sm"
           >
-            Estimer mes revenus
+            {t('nav.ctaEstimate')}
           </a>
 
           <button
@@ -73,7 +102,10 @@ export default function Header({ onGuestAccess, onOwnerAccess }) {
       {menuOpen && (
         <div className="md:hidden border-t border-midnight/10 bg-linen/95 backdrop-blur-sm">
           <nav className="max-w-6xl mx-auto px-6 py-4 flex flex-col">
-            {MOBILE_LINKS.map((link) => (
+            <div className="flex justify-center pb-4 mb-1 border-b border-midnight/5">
+              <LanguageSwitcher />
+            </div>
+            {mobileLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
@@ -88,7 +120,7 @@ export default function Header({ onGuestAccess, onOwnerAccess }) {
               onClick={() => setMenuOpen(false)}
               className="mt-4 bg-gold hover:bg-gold/90 text-white text-sm font-semibold px-5 py-2.5 rounded-full text-center transition-colors shadow-sm"
             >
-              Estimer mes revenus
+              {t('nav.ctaEstimate')}
             </a>
           </nav>
         </div>

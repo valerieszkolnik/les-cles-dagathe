@@ -1,14 +1,9 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { BedDouble, Users, Waves, Mountain, X } from 'lucide-react'
 import { SIGNATURE_PROPERTIES } from '../constants'
+import { useLanguage } from '../i18n/LanguageContext'
 
-const currency = new Intl.NumberFormat('fr-FR', {
-  style: 'currency',
-  currency: 'EUR',
-  maximumFractionDigits: 0,
-})
-
-function PropertyCard({ property, onOpen }) {
+function PropertyCard({ property, copy, currency, onOpen }) {
   return (
     <button
       type="button"
@@ -21,46 +16,47 @@ function PropertyCard({ property, onOpen }) {
       >
         <div className="absolute inset-0 bg-midnight/0 group-hover:bg-midnight/10 transition-colors" />
         <span className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm text-midnight text-xs font-semibold px-3 py-1.5 rounded-full">
-          {property.location}
+          {copy.location}
         </span>
       </div>
 
       <div className="p-6">
-        <h3 className="font-serif text-xl text-midnight mb-1">
-          {property.name}
-        </h3>
-        <p className="text-sm text-midnight/60 mb-4">{property.tagline}</p>
+        <h3 className="font-serif text-xl text-midnight mb-1">{copy.name}</h3>
+        <p className="text-sm text-midnight/60 mb-4">{copy.tagline}</p>
 
         <div className="flex items-center gap-4 text-xs text-midnight/60 mb-5">
           <span className="flex items-center gap-1.5">
             <BedDouble size={14} className="text-gold" />
-            {property.bedrooms} ch.
+            {property.bedrooms} {copy.t('collections.bedroomsShort')}
           </span>
           <span className="flex items-center gap-1.5">
             <Users size={14} className="text-gold" />
-            {property.capacity} pers.
+            {property.capacity} {copy.t('collections.peopleShort')}
           </span>
           {property.hasPool && (
             <span className="flex items-center gap-1.5">
               <Waves size={14} className="text-gold" />
-              Piscine
+              {copy.t('collections.pool')}
             </span>
           )}
           {property.brescouView && (
             <span className="flex items-center gap-1.5">
               <Mountain size={14} className="text-gold" />
-              Vue Brescou
+              {copy.t('collections.brescouView')}
             </span>
           )}
         </div>
 
         <div className="flex items-center justify-between">
           <span className="text-sm font-semibold text-midnight">
-            Dès {currency.format(property.priceFromWeek)}
-            <span className="text-midnight/50 font-normal"> / semaine</span>
+            {copy.t('collections.from')} {currency.format(property.priceFromWeek)}
+            <span className="text-midnight/50 font-normal">
+              {' '}
+              {copy.t('collections.perWeek')}
+            </span>
           </span>
           <span className="text-xs font-semibold text-gold group-hover:underline">
-            Voir la fiche
+            {copy.t('collections.viewDetails')}
           </span>
         </div>
       </div>
@@ -68,7 +64,7 @@ function PropertyCard({ property, onOpen }) {
   )
 }
 
-function PropertyModal({ property, onClose }) {
+function PropertyModal({ property, copy, currency, onClose }) {
   return (
     <div
       className="fixed inset-0 h-dvh w-screen z-[100] bg-midnight/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-4"
@@ -87,49 +83,47 @@ function PropertyModal({ property, onClose }) {
             <X size={18} />
           </button>
           <span className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm text-midnight text-xs font-semibold px-3 py-1.5 rounded-full">
-            {property.location}
+            {copy.location}
           </span>
         </div>
 
         <div className="p-6 md:p-8">
-          <h3 className="font-serif text-2xl text-midnight mb-1">
-            {property.name}
-          </h3>
-          <p className="text-sm text-midnight/60 mb-5">{property.tagline}</p>
+          <h3 className="font-serif text-2xl text-midnight mb-1">{copy.name}</h3>
+          <p className="text-sm text-midnight/60 mb-5">{copy.tagline}</p>
 
           <div className="flex flex-wrap items-center gap-4 text-xs text-midnight/60 mb-6">
             <span className="flex items-center gap-1.5">
               <BedDouble size={14} className="text-gold" />
-              {property.bedrooms} chambres
+              {property.bedrooms} {copy.t('collections.bedroomsLong')}
             </span>
             <span className="flex items-center gap-1.5">
               <Users size={14} className="text-gold" />
-              Jusqu'à {property.capacity} personnes
+              {copy.t('collections.upTo')} {property.capacity} {copy.t('collections.people')}
             </span>
             {property.hasPool && (
               <span className="flex items-center gap-1.5">
                 <Waves size={14} className="text-gold" />
-                Piscine privée
+                {copy.t('collections.poolPrivate')}
               </span>
             )}
             {property.brescouView && (
               <span className="flex items-center gap-1.5">
                 <Mountain size={14} className="text-gold" />
-                Vue sur le fort de Brescou
+                {copy.t('collections.brescouViewLong')}
               </span>
             )}
           </div>
 
           <p className="text-sm text-midnight/70 leading-relaxed mb-6">
-            {property.description}
+            {copy.description}
           </p>
 
           <div className="bg-linen/60 rounded-xl p-5 mb-6">
             <p className="text-xs uppercase tracking-wide text-midnight/50 font-semibold mb-3">
-              Équipements & prestations
+              {copy.t('collections.amenitiesLabel')}
             </p>
             <ul className="space-y-2">
-              {property.amenities.map((amenity) => (
+              {copy.amenities.map((amenity) => (
                 <li
                   key={amenity}
                   className="text-sm text-midnight/70 flex items-start gap-2"
@@ -143,15 +137,18 @@ function PropertyModal({ property, onClose }) {
 
           <div className="flex items-center justify-between">
             <span className="font-serif text-xl text-midnight">
-              Dès {currency.format(property.priceFromWeek)}
-              <span className="text-midnight/50 text-sm font-sans"> / semaine</span>
+              {copy.t('collections.from')} {currency.format(property.priceFromWeek)}
+              <span className="text-midnight/50 text-sm font-sans">
+                {' '}
+                {copy.t('collections.perWeek')}
+              </span>
             </span>
             <a
               href="#simulateur"
               onClick={onClose}
               className="bg-gold hover:bg-gold/90 text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-colors"
             >
-              Demander une disponibilité
+              {copy.t('collections.requestAvailability')}
             </a>
           </div>
         </div>
@@ -161,17 +158,33 @@ function PropertyModal({ property, onClose }) {
 }
 
 export default function PropertyCollection() {
+  const { t, localeTag } = useLanguage()
   const [selected, setSelected] = useState(null)
+
+  const currency = useMemo(
+    () =>
+      new Intl.NumberFormat(localeTag, {
+        style: 'currency',
+        currency: 'EUR',
+        maximumFractionDigits: 0,
+      }),
+    [localeTag],
+  )
+
+  const getCopy = (property) => {
+    const entry = t(`collections.properties.${property.id}`)
+    return { ...entry, t }
+  }
 
   return (
     <section id="collection" className="py-20 md:py-28 scroll-mt-20">
       <div className="max-w-6xl mx-auto px-6">
         <div className="text-center mb-14">
           <p className="uppercase tracking-[0.25em] text-xs md:text-sm text-olive font-semibold mb-4">
-            Notre Collection
+            {t('collections.kicker')}
           </p>
           <h2 className="font-serif text-3xl md:text-4xl text-midnight">
-            Cap d'Agde
+            {t('collections.title')}
           </h2>
         </div>
 
@@ -180,6 +193,8 @@ export default function PropertyCollection() {
             <PropertyCard
               key={property.id}
               property={property}
+              copy={getCopy(property)}
+              currency={currency}
               onOpen={setSelected}
             />
           ))}
@@ -187,7 +202,12 @@ export default function PropertyCollection() {
       </div>
 
       {selected && (
-        <PropertyModal property={selected} onClose={() => setSelected(null)} />
+        <PropertyModal
+          property={selected}
+          copy={getCopy(selected)}
+          currency={currency}
+          onClose={() => setSelected(null)}
+        />
       )}
     </section>
   )

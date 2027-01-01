@@ -7,26 +7,10 @@ import {
   CHECKIN_CODE_REVEAL_HOURS,
 } from '../../constants'
 import { supabase } from '../../lib/supabase'
+import { useLanguage } from '../../i18n/LanguageContext'
 import AccessTab from './AccessTab'
 import ConciergeTab from './ConciergeTab'
 import AddressBookTab from './AddressBookTab'
-
-const TABS = [
-  { id: 'access', label: 'Accès & Maison' },
-  { id: 'concierge', label: 'Conciergerie VIP' },
-  { id: 'addresses', label: 'Carnet secret' },
-]
-
-const dateFormatter = new Intl.DateTimeFormat('fr-FR', {
-  day: 'numeric',
-  month: 'long',
-})
-
-function formatStayDates(checkIn, checkOut) {
-  return `${dateFormatter.format(new Date(checkIn))} → ${dateFormatter.format(
-    new Date(checkOut),
-  )}`
-}
 
 function getStayCodeFromUrl() {
   if (typeof window === 'undefined') return null
@@ -34,11 +18,29 @@ function getStayCodeFromUrl() {
 }
 
 export default function GuestSpace({ onBack }) {
+  const { t, localeTag } = useLanguage()
   const [activeTab, setActiveTab] = useState('access')
   const [stay, setStay] = useState(null)
   const [loading, setLoading] = useState(true)
 
   const accessCode = getStayCodeFromUrl() || DEFAULT_STAY_ACCESS_CODE
+
+  const TABS = [
+    { id: 'access', label: t('guest.tabs.access') },
+    { id: 'concierge', label: t('guest.tabs.concierge') },
+    { id: 'addresses', label: t('guest.tabs.addresses') },
+  ]
+
+  const dateFormatter = new Intl.DateTimeFormat(localeTag, {
+    day: 'numeric',
+    month: 'long',
+  })
+
+  function formatStayDates(checkIn, checkOut) {
+    return `${dateFormatter.format(new Date(checkIn))} → ${dateFormatter.format(
+      new Date(checkOut),
+    )}`
+  }
 
   useEffect(() => {
     let active = true
@@ -85,17 +87,17 @@ export default function GuestSpace({ onBack }) {
             className="flex items-center gap-2 text-sm text-white/60 hover:text-white transition-colors mb-8"
           >
             <ArrowLeft size={16} />
-            Retour à la vitrine
+            {t('guest.back')}
           </button>
 
           <p className="uppercase tracking-[0.25em] text-xs text-gold font-semibold mb-3">
-            {BRAND_NAME} · Séjour personnalisé
+            {BRAND_NAME} · {t('guest.personalizedStay')}
           </p>
           <h1 className="font-serif text-2xl md:text-3xl mb-2">
             {villaName} — {GUEST_STAY.location}
           </h1>
           <p className="text-white/60 text-sm mb-6">
-            {loading ? 'Chargement du séjour…' : formatStayDates(checkIn, checkOut)}
+            {loading ? t('guest.loadingStay') : formatStayDates(checkIn, checkOut)}
           </p>
 
           <div className="flex flex-wrap gap-3">
@@ -104,7 +106,7 @@ export default function GuestSpace({ onBack }) {
               className="flex items-center gap-2 bg-white/10 hover:bg-white/15 text-white text-sm font-medium px-4 py-2.5 rounded-full transition-colors"
             >
               <Phone size={15} />
-              Appeler la conciergerie
+              {t('guest.callConcierge')}
             </a>
             <a
               href={`https://wa.me/${GUEST_STAY.conciergeWhatsapp}`}
@@ -113,7 +115,7 @@ export default function GuestSpace({ onBack }) {
               className="flex items-center gap-2 bg-gold hover:bg-gold/90 text-white text-sm font-semibold px-4 py-2.5 rounded-full transition-colors"
             >
               <MessageCircle size={15} />
-              WhatsApp direct
+              {t('guest.whatsappDirect')}
             </a>
           </div>
         </div>

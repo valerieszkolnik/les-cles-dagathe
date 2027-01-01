@@ -1,17 +1,7 @@
 import { useState } from 'react'
 import { CalendarPlus, Lock, Trash2, Loader2 } from 'lucide-react'
 import { supabase } from '../../lib/supabase'
-
-const dateFormatter = new Intl.DateTimeFormat('fr-FR', {
-  day: 'numeric',
-  month: 'short',
-})
-
-function formatRange(startDate, endDate) {
-  return `${dateFormatter.format(new Date(startDate))} → ${dateFormatter.format(
-    new Date(endDate),
-  )}`
-}
+import { useLanguage } from '../../i18n/LanguageContext'
 
 function rangesOverlap(aStart, aEnd, bStart, bEnd) {
   return aStart < bEnd && bStart < aEnd
@@ -50,8 +40,20 @@ function toISODate(date) {
 }
 
 export default function BookingsCalendar({ bookings, loading, villaSlug, onChange }) {
+  const { t, localeTag } = useLanguage()
   const [blocking, setBlocking] = useState(false)
   const [removingId, setRemovingId] = useState(null)
+
+  const dateFormatter = new Intl.DateTimeFormat(localeTag, {
+    day: 'numeric',
+    month: 'short',
+  })
+
+  function formatRange(startDate, endDate) {
+    return `${dateFormatter.format(new Date(startDate))} → ${dateFormatter.format(
+      new Date(endDate),
+    )}`
+  }
 
   const handleBlockPeriod = async () => {
     const slot = findNextFreeSlot(bookings)
@@ -71,7 +73,7 @@ export default function BookingsCalendar({ bookings, loading, villaSlug, onChang
         start_date: toISODate(slot.start),
         end_date: toISODate(slot.end),
         type: 'proprietaire',
-        guest_label: 'Séjour personnel (vous)',
+        guest_label: t('owner.calendar.personalStay'),
         net_amount: 0,
       })
       await onChange()
@@ -90,7 +92,7 @@ export default function BookingsCalendar({ bookings, loading, villaSlug, onChang
   return (
     <div className="bg-white rounded-2xl border border-midnight/5 shadow-sm p-6 md:p-8">
       <div className="flex items-center justify-between flex-wrap gap-3 mb-6">
-        <h2 className="font-serif text-xl text-midnight">Calendrier & Séjours</h2>
+        <h2 className="font-serif text-xl text-midnight">{t('owner.calendar.title')}</h2>
         <button
           type="button"
           onClick={handleBlockPeriod}
@@ -102,14 +104,14 @@ export default function BookingsCalendar({ bookings, loading, villaSlug, onChang
           ) : (
             <CalendarPlus size={16} />
           )}
-          Bloquer une période personnelle
+          {t('owner.calendar.blockButton')}
         </button>
       </div>
 
       {loading ? (
-        <p className="text-sm text-midnight/50">Chargement du calendrier…</p>
+        <p className="text-sm text-midnight/50">{t('owner.calendar.loadingCalendar')}</p>
       ) : bookings.length === 0 ? (
-        <p className="text-sm text-midnight/50">Aucun séjour pour le moment.</p>
+        <p className="text-sm text-midnight/50">{t('owner.calendar.noBookings')}</p>
       ) : (
         <div className="space-y-3">
           {bookings.map((booking) => {
@@ -140,7 +142,7 @@ export default function BookingsCalendar({ bookings, loading, villaSlug, onChang
                         : 'bg-olive/10 text-olive'
                     }`}
                   >
-                    {isBlocked ? 'Bloqué' : 'Confirmé'}
+                    {isBlocked ? t('owner.calendar.blocked') : t('owner.calendar.confirmed')}
                   </span>
                   {isBlocked && (
                     <button
@@ -148,7 +150,7 @@ export default function BookingsCalendar({ bookings, loading, villaSlug, onChang
                       onClick={() => handleRemove(booking.id)}
                       disabled={removingId === booking.id}
                       className="text-midnight/30 hover:text-red-500 transition-colors disabled:opacity-50"
-                      aria-label="Débloquer cette période"
+                      aria-label={t('owner.calendar.unblockAria')}
                     >
                       {removingId === booking.id ? (
                         <Loader2 size={15} className="animate-spin" />

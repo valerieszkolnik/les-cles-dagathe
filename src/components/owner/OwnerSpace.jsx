@@ -2,16 +2,12 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { ArrowLeft, KeyRound, Loader2 } from 'lucide-react'
 import { BRAND_NAME, OWNER_FINANCIALS, DEMO_OWNER_CODE } from '../../constants'
 import { supabase } from '../../lib/supabase'
+import { useLanguage } from '../../i18n/LanguageContext'
 import CleaningReportCard from './CleaningReportCard'
 import BookingsCalendar from './BookingsCalendar'
 
-const currency = new Intl.NumberFormat('fr-FR', {
-  style: 'currency',
-  currency: 'EUR',
-  maximumFractionDigits: 0,
-})
-
 function OwnerCodeGate({ onUnlock, onBack }) {
+  const { t } = useLanguage()
   const [code, setCode] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState(false)
@@ -45,7 +41,7 @@ function OwnerCodeGate({ onUnlock, onBack }) {
         className="flex items-center gap-2 text-sm text-white/60 hover:text-white transition-colors mb-6 self-start max-w-sm w-full mx-auto"
       >
         <ArrowLeft size={16} />
-        Retour à la vitrine
+        {t('owner.back')}
       </button>
 
       <div className="max-w-sm w-full bg-white rounded-2xl border border-gold/30 p-8 text-center">
@@ -55,21 +51,19 @@ function OwnerCodeGate({ onUnlock, onBack }) {
         <p className="uppercase tracking-[0.2em] text-xs text-gold font-semibold mb-2">
           {BRAND_NAME}
         </p>
-        <h1 className="font-serif text-xl text-midnight mb-6">Espace Propriétaire</h1>
+        <h1 className="font-serif text-xl text-midnight mb-6">{t('owner.spaceTitle')}</h1>
 
         <form onSubmit={handleSubmit} className="space-y-3">
           <input
             type="text"
             autoFocus
-            placeholder="Code propriétaire"
+            placeholder={t('owner.codePlaceholder')}
             value={code}
             onChange={(e) => setCode(e.target.value)}
             className="w-full rounded-lg border border-[#E5DEC9] bg-white px-4 py-3 text-center text-sm font-semibold tracking-wide text-midnight placeholder:text-midnight/35 placeholder:font-normal placeholder:tracking-normal focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors"
           />
           {error && (
-            <p className="text-xs text-red-600">
-              Code inconnu, merci de vérifier et réessayer.
-            </p>
+            <p className="text-xs text-red-600">{t('owner.unknownCode')}</p>
           )}
           <button
             type="submit"
@@ -77,12 +71,12 @@ function OwnerCodeGate({ onUnlock, onBack }) {
             className="w-full flex items-center justify-center gap-2 bg-midnight hover:bg-midnight/90 disabled:opacity-70 text-linen font-semibold py-3 rounded-lg transition-colors"
           >
             {submitting && <Loader2 size={16} className="animate-spin" />}
-            {submitting ? 'Vérification…' : 'Accéder à mon espace'}
+            {submitting ? t('owner.verifying') : t('owner.accessButton')}
           </button>
         </form>
 
         <p className="text-xs text-midnight/40 mt-6">
-          Code de démonstration : {DEMO_OWNER_CODE}
+          {t('owner.demoCodeLabel')} {DEMO_OWNER_CODE}
         </p>
       </div>
     </div>
@@ -90,9 +84,29 @@ function OwnerCodeGate({ onUnlock, onBack }) {
 }
 
 export default function OwnerSpace({ onBack }) {
+  const { t, localeTag } = useLanguage()
   const [property, setProperty] = useState(null)
   const [bookings, setBookings] = useState([])
   const [loading, setLoading] = useState(true)
+
+  const currency = useMemo(
+    () =>
+      new Intl.NumberFormat(localeTag, {
+        style: 'currency',
+        currency: 'EUR',
+        maximumFractionDigits: 0,
+      }),
+    [localeTag],
+  )
+
+  const ratingFormatter = useMemo(
+    () =>
+      new Intl.NumberFormat(localeTag, {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      }),
+    [localeTag],
+  )
 
   const fetchBookings = useCallback(async (villaSlug) => {
     const { data, error } = await supabase
@@ -129,18 +143,18 @@ export default function OwnerSpace({ onBack }) {
   const stats = [
     {
       id: 'net-revenue',
-      label: 'Revenus nets versés',
+      label: t('owner.statsNetRevenue'),
       value: currency.format(netRevenue),
     },
     {
       id: 'occupancy',
-      label: "Taux d'occupation",
+      label: t('owner.statsOccupancy'),
       value: `${Math.round(OWNER_FINANCIALS.occupancyRate * 100)} %`,
     },
     {
       id: 'rating',
-      label: 'Note voyageurs',
-      value: `${OWNER_FINANCIALS.guestRating.toFixed(2).replace('.', ',')} / 5`,
+      label: t('owner.statsRating'),
+      value: `${ratingFormatter.format(OWNER_FINANCIALS.guestRating)} / 5`,
     },
   ]
 
@@ -154,11 +168,11 @@ export default function OwnerSpace({ onBack }) {
             className="flex items-center gap-2 text-sm text-white/60 hover:text-white transition-colors mb-8"
           >
             <ArrowLeft size={16} />
-            Retour à la vitrine
+            {t('owner.back')}
           </button>
 
           <p className="uppercase tracking-[0.25em] text-xs text-gold font-semibold mb-3">
-            {BRAND_NAME} · Espace Propriétaire
+            {BRAND_NAME} · {t('owner.spaceTitle')}
           </p>
           <h1 className="font-serif text-2xl md:text-3xl mb-8">
             {property.villa_name} — {property.location}

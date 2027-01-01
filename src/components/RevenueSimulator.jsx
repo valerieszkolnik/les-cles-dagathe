@@ -15,12 +15,7 @@ import {
   EMAILJS_CONFIG,
 } from '../constants'
 import { supabase } from '../lib/supabase'
-
-const currency = new Intl.NumberFormat('fr-FR', {
-  style: 'currency',
-  currency: 'EUR',
-  maximumFractionDigits: 0,
-})
+import { useLanguage } from '../i18n/LanguageContext'
 
 const fieldClass =
   'w-full rounded-lg border border-[#E5DEC9] bg-white px-4 py-3 text-sm text-midnight placeholder:text-midnight/35 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors'
@@ -29,6 +24,17 @@ const labelClass =
   'block text-[11px] font-semibold uppercase tracking-[0.18em] text-midnight/60 mb-2'
 
 export default function RevenueSimulator({ initialNeighborhoodId }) {
+  const { t, localeTag } = useLanguage()
+  const currency = useMemo(
+    () =>
+      new Intl.NumberFormat(localeTag, {
+        style: 'currency',
+        currency: 'EUR',
+        maximumFractionDigits: 0,
+      }),
+    [localeTag],
+  )
+
   const [neighborhoodId, setNeighborhoodId] = useState(
     initialNeighborhoodId || NEIGHBORHOODS[0].id,
   )
@@ -44,6 +50,10 @@ export default function RevenueSimulator({ initialNeighborhoodId }) {
   const neighborhood = NEIGHBORHOODS.find((n) => n.id === neighborhoodId)
   const propertyType = PROPERTY_TYPES.find((p) => p.id === propertyTypeId)
   const period = SEASON_PERIODS.find((s) => s.id === periodId)
+
+  const neighborhoodLabel = t(`simulator.neighborhoods.${neighborhood.id}`)
+  const propertyTypeLabel = t(`simulator.propertyTypes.${propertyType.id}`)
+  const periodLabel = t(`simulator.seasons.${period.id}`)
 
   const { netLow, netHigh, nightlyPrice } = useMemo(() => {
     const extraGuests = Math.max(0, capacity - BASE_CAPACITY)
@@ -77,10 +87,10 @@ export default function RevenueSimulator({ initialNeighborhoodId }) {
       contact: form.phone,
       email: form.email,
       to_email: form.email,
-      quartier: neighborhood.label,
-      type_bien: propertyType.label,
+      quartier: neighborhoodLabel,
+      type_bien: propertyTypeLabel,
       capacite: capacity,
-      periode: period.label,
+      periode: periodLabel,
       revenus_nets_estimes: revenueRange,
       villa: '',
       extra: '',
@@ -95,10 +105,10 @@ export default function RevenueSimulator({ initialNeighborhoodId }) {
         name: form.name,
         phone: form.phone,
         email: form.email,
-        quartier: neighborhood.label,
-        type_bien: propertyType.label,
+        quartier: neighborhoodLabel,
+        type_bien: propertyTypeLabel,
         capacite: capacity,
-        periode: period.label,
+        periode: periodLabel,
         revenus_nets_estimes: revenueRange,
       })
       .then(() => {})
@@ -134,17 +144,17 @@ export default function RevenueSimulator({ initialNeighborhoodId }) {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <p className="uppercase tracking-[0.25em] text-xs md:text-sm text-olive font-semibold mb-4">
-            Simulateur
+            {t('simulator.kicker')}
           </p>
           <h2 className="font-serif text-3xl md:text-4xl text-midnight">
-            Estimez vos revenus locatifs
+            {t('simulator.title')}
           </h2>
         </div>
 
         <div className="bg-white rounded-3xl shadow-xl shadow-midnight/5 border border-midnight/5 p-6 md:p-10 grid md:grid-cols-2 gap-10 items-stretch">
           <div className="flex flex-col justify-between space-y-6">
             <div>
-              <label className={labelClass}>Quartier</label>
+              <label className={labelClass}>{t('simulator.neighborhoodLabel')}</label>
               <select
                 value={neighborhoodId}
                 onChange={(e) => setNeighborhoodId(e.target.value)}
@@ -152,14 +162,14 @@ export default function RevenueSimulator({ initialNeighborhoodId }) {
               >
                 {NEIGHBORHOODS.map((n) => (
                   <option key={n.id} value={n.id}>
-                    {n.label}
+                    {t(`simulator.neighborhoods.${n.id}`)}
                   </option>
                 ))}
               </select>
             </div>
 
             <div>
-              <label className={labelClass}>Type de bien</label>
+              <label className={labelClass}>{t('simulator.propertyTypeLabel')}</label>
               <select
                 value={propertyTypeId}
                 onChange={(e) => setPropertyTypeId(e.target.value)}
@@ -167,7 +177,7 @@ export default function RevenueSimulator({ initialNeighborhoodId }) {
               >
                 {PROPERTY_TYPES.map((p) => (
                   <option key={p.id} value={p.id}>
-                    {p.label}
+                    {t(`simulator.propertyTypes.${p.id}`)}
                   </option>
                 ))}
               </select>
@@ -175,7 +185,7 @@ export default function RevenueSimulator({ initialNeighborhoodId }) {
 
             <div>
               <label className={labelClass}>
-                Capacité voyageurs : <span className="text-gold">{capacity}</span>
+                {t('simulator.capacityLabel')} : <span className="text-gold">{capacity}</span>
               </label>
               <input
                 type="range"
@@ -192,7 +202,7 @@ export default function RevenueSimulator({ initialNeighborhoodId }) {
             </div>
 
             <div>
-              <label className={labelClass}>Période confiée</label>
+              <label className={labelClass}>{t('simulator.periodLabel')}</label>
               <select
                 value={periodId}
                 onChange={(e) => setPeriodId(e.target.value)}
@@ -200,7 +210,7 @@ export default function RevenueSimulator({ initialNeighborhoodId }) {
               >
                 {SEASON_PERIODS.map((s) => (
                   <option key={s.id} value={s.id}>
-                    {s.label}
+                    {t(`simulator.seasons.${s.id}`)}
                   </option>
                 ))}
               </select>
@@ -209,19 +219,18 @@ export default function RevenueSimulator({ initialNeighborhoodId }) {
 
           <div className="flex flex-col justify-between">
             <div className="bg-midnight rounded-2xl p-6 md:p-8 text-center flex-1 flex flex-col justify-center">
-              <p className="text-white/60 text-sm mb-2">
-                Revenus nets annuels estimés
-              </p>
+              <p className="text-white/60 text-sm mb-2">{t('simulator.resultLabel')}</p>
               <p className="font-serif text-3xl md:text-4xl text-white">
                 {revenueRange}
               </p>
               <p className="text-white/50 text-xs mt-3">
-                Soit ~{Math.round(nightlyPrice)} €/nuit
+                {t('simulator.soit')}
+                {Math.round(nightlyPrice)} € {t('simulator.perNight')}
               </p>
               <p className="text-white/50 text-[11px] mt-3 leading-relaxed">
-                Estimation nette après commission de gestion de{' '}
-                {Math.round(COMMISSION_RATE * 100)} % HT — frais de ménage
-                réglés directement par les voyageurs
+                {t('simulator.commissionNotePrefix')}{' '}
+                {Math.round(COMMISSION_RATE * 100)}{' '}
+                {t('simulator.commissionNoteSuffix')}
               </p>
             </div>
 
@@ -230,35 +239,34 @@ export default function RevenueSimulator({ initialNeighborhoodId }) {
                 <div className="relative bg-linen border border-gold rounded-2xl px-6 py-7 text-center overflow-hidden">
                   <span className="inline-flex items-center gap-1.5 bg-olive/10 text-olive text-[11px] font-semibold uppercase tracking-wider px-3 py-1.5 rounded-full mb-4">
                     <Check size={13} />
-                    Demande transmise
+                    {t('simulator.confirmedBadge')}
                   </span>
                   <h3 className="font-serif text-xl text-midnight mb-2">
-                    Merci, {form.name}
+                    {t('simulator.confirmedThanks')} {form.name}
                   </h3>
                   <p className="text-sm text-midnight/65 leading-relaxed mb-5">
-                    Votre estimation privée a été transmise à notre conciergerie.
-                    Un conseiller vous recontacte sous 24h.
+                    {t('simulator.confirmedBody')}
                   </p>
                   <div className="text-left bg-white/70 rounded-xl border border-gold/30 divide-y divide-gold/15">
                     <div className="flex items-center justify-between px-4 py-2.5 text-xs">
                       <span className="text-midnight/50 uppercase tracking-wide">
-                        Quartier
+                        {t('simulator.recapNeighborhood')}
                       </span>
                       <span className="font-semibold text-midnight">
-                        {neighborhood.label}
+                        {neighborhoodLabel}
                       </span>
                     </div>
                     <div className="flex items-center justify-between px-4 py-2.5 text-xs">
                       <span className="text-midnight/50 uppercase tracking-wide">
-                        Type de bien
+                        {t('simulator.recapPropertyType')}
                       </span>
                       <span className="font-semibold text-midnight">
-                        {propertyType.label}
+                        {propertyTypeLabel}
                       </span>
                     </div>
                     <div className="flex items-center justify-between px-4 py-2.5 text-xs">
                       <span className="text-midnight/50 uppercase tracking-wide">
-                        Revenus estimés
+                        {t('simulator.recapRevenue')}
                       </span>
                       <span className="font-semibold text-gold">
                         {revenueRange}
@@ -271,7 +279,7 @@ export default function RevenueSimulator({ initialNeighborhoodId }) {
                   <input
                     type="text"
                     required
-                    placeholder="Nom"
+                    placeholder={t('simulator.namePlaceholder')}
                     value={form.name}
                     onChange={(e) =>
                       setForm((f) => ({ ...f, name: e.target.value }))
@@ -280,7 +288,7 @@ export default function RevenueSimulator({ initialNeighborhoodId }) {
                   />
                   <input
                     type="tel"
-                    placeholder="Téléphone"
+                    placeholder={t('simulator.phonePlaceholder')}
                     value={form.phone}
                     onChange={(e) =>
                       setForm((f) => ({ ...f, phone: e.target.value }))
@@ -290,7 +298,7 @@ export default function RevenueSimulator({ initialNeighborhoodId }) {
                   <input
                     type="email"
                     required
-                    placeholder="Email"
+                    placeholder={t('simulator.emailPlaceholder')}
                     value={form.email}
                     onChange={(e) =>
                       setForm((f) => ({ ...f, email: e.target.value }))
@@ -298,9 +306,7 @@ export default function RevenueSimulator({ initialNeighborhoodId }) {
                     className={fieldClass}
                   />
                   {error && (
-                    <p className="text-xs text-red-600">
-                      Une erreur est survenue, merci de réessayer.
-                    </p>
+                    <p className="text-xs text-red-600">{t('simulator.formError')}</p>
                   )}
                   <button
                     type="submit"
@@ -308,7 +314,7 @@ export default function RevenueSimulator({ initialNeighborhoodId }) {
                     className="w-full flex items-center justify-center gap-2 bg-midnight hover:bg-midnight/90 disabled:opacity-70 text-linen font-semibold py-3 rounded-lg transition-colors"
                   >
                     {submitting && <Loader2 size={16} className="animate-spin" />}
-                    {submitting ? 'Envoi en cours…' : 'Être recontacté'}
+                    {submitting ? t('simulator.submitting') : t('simulator.submit')}
                   </button>
                 </form>
               )}

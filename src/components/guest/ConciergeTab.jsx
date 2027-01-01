@@ -3,11 +3,13 @@ import emailjs from '@emailjs/browser'
 import { Check, Loader2 } from 'lucide-react'
 import { CONCIERGE_EXTRAS, GUEST_STAY, EMAILJS_CONFIG } from '../../constants'
 import { supabase } from '../../lib/supabase'
+import { useLanguage } from '../../i18n/LanguageContext'
 
 const fieldClass =
   'w-full rounded-lg border border-[#E5DEC9] bg-white px-3 py-2 text-sm text-midnight placeholder:text-midnight/35 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors'
 
 export default function ConciergeTab({ villaName }) {
+  const { t } = useLanguage()
   const resolvedVillaName = villaName || GUEST_STAY.propertyName
   const [openId, setOpenId] = useState(null)
   const [fields, setFields] = useState({})
@@ -22,7 +24,7 @@ export default function ConciergeTab({ villaName }) {
     setFields((f) => ({ ...f, [id]: { ...f[id], [key]: value } }))
   }
 
-  const handleConfirm = async (extra) => {
+  const handleConfirm = async (extra, copy) => {
     const data = fields[extra.id] || {}
     if (!data.name || !data.contact) return
 
@@ -41,8 +43,8 @@ export default function ConciergeTab({ villaName }) {
       periode: '',
       revenus_nets_estimes: '',
       villa: resolvedVillaName,
-      extra: extra.title,
-      prix: extra.priceLabel,
+      extra: copy.title,
+      prix: copy.priceLabel,
     }
 
     // Sauvegarde silencieuse en base, en parallèle de l'envoi email :
@@ -51,8 +53,8 @@ export default function ConciergeTab({ villaName }) {
       .from('extra_requests')
       .insert({
         villa_name: resolvedVillaName,
-        extra_title: extra.title,
-        price_label: extra.priceLabel,
+        extra_title: copy.title,
+        price_label: copy.priceLabel,
         guest_name: data.name,
         contact: data.contact,
       })
@@ -85,6 +87,7 @@ export default function ConciergeTab({ villaName }) {
   return (
     <div className="grid sm:grid-cols-2 gap-4">
       {CONCIERGE_EXTRAS.map((extra) => {
+        const copy = t(`guest.concierge.extras.${extra.id}`)
         const extraStatus = status[extra.id]
         const isDone = extraStatus === 'done'
         const isSubmitting = extraStatus === 'submitting'
@@ -99,15 +102,15 @@ export default function ConciergeTab({ villaName }) {
             {!isDone && (
               <>
                 <h3 className="font-serif text-lg text-midnight mb-1.5">
-                  {extra.title}
+                  {copy.title}
                 </h3>
                 <p className="text-sm text-midnight/65 leading-relaxed flex-1">
-                  {extra.description}
+                  {copy.description}
                 </p>
 
                 <div className="flex items-center justify-between mt-5">
                   <span className="text-sm font-semibold text-gold">
-                    {extra.priceLabel}
+                    {copy.priceLabel}
                   </span>
                   {!isOpen && (
                     <button
@@ -115,7 +118,7 @@ export default function ConciergeTab({ villaName }) {
                       onClick={() => handleOpen(extra.id)}
                       className="flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full bg-midnight hover:bg-midnight/90 text-linen transition-colors"
                     >
-                      Réserver
+                      {t('guest.concierge.book')}
                     </button>
                   )}
                 </div>
@@ -126,7 +129,7 @@ export default function ConciergeTab({ villaName }) {
               <div className="mt-4 pt-4 border-t border-midnight/5 space-y-2.5">
                 <input
                   type="text"
-                  placeholder="Nom"
+                  placeholder={t('guest.concierge.namePlaceholder')}
                   value={data.name}
                   onChange={(e) =>
                     handleFieldChange(extra.id, 'name', e.target.value)
@@ -135,7 +138,7 @@ export default function ConciergeTab({ villaName }) {
                 />
                 <input
                   type="text"
-                  placeholder="Téléphone ou WhatsApp"
+                  placeholder={t('guest.concierge.contactPlaceholder')}
                   value={data.contact}
                   onChange={(e) =>
                     handleFieldChange(extra.id, 'contact', e.target.value)
@@ -144,17 +147,19 @@ export default function ConciergeTab({ villaName }) {
                 />
                 {extraStatus === 'error' && (
                   <p className="text-xs text-red-600">
-                    Une erreur est survenue, merci de réessayer.
+                    {t('guest.concierge.error')}
                   </p>
                 )}
                 <button
                   type="button"
                   disabled={isSubmitting || !data.name || !data.contact}
-                  onClick={() => handleConfirm(extra)}
+                  onClick={() => handleConfirm(extra, copy)}
                   className="w-full flex items-center justify-center gap-2 bg-midnight hover:bg-midnight/90 disabled:opacity-70 text-linen text-sm font-semibold py-2 rounded-lg transition-colors"
                 >
                   {isSubmitting && <Loader2 size={14} className="animate-spin" />}
-                  {isSubmitting ? 'Envoi en cours…' : 'Confirmer la demande'}
+                  {isSubmitting
+                    ? t('guest.concierge.sending')
+                    : t('guest.concierge.confirm')}
                 </button>
               </div>
             )}
@@ -163,14 +168,13 @@ export default function ConciergeTab({ villaName }) {
               <div className="relative bg-linen border border-gold rounded-xl px-5 py-6 text-center flex-1 flex flex-col justify-center">
                 <span className="inline-flex items-center justify-center gap-1.5 bg-olive/10 text-olive text-[11px] font-semibold uppercase tracking-wider px-3 py-1.5 rounded-full mb-3 mx-auto">
                   <Check size={13} />
-                  Demande transmise
+                  {t('guest.concierge.requestSent')}
                 </span>
                 <h3 className="font-serif text-base text-midnight mb-1.5">
-                  {extra.title}
+                  {copy.title}
                 </h3>
                 <p className="text-xs text-midnight/60 leading-relaxed">
-                  Votre conciergerie vous recontacte rapidement au sujet de
-                  votre demande pour {resolvedVillaName}.
+                  {t('guest.concierge.requestSentBodyPrefix')} {resolvedVillaName}.
                 </p>
               </div>
             )}

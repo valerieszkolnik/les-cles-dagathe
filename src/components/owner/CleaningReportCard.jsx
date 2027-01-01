@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { CheckCircle2, Sofa, Waves, Sun, BedDouble, Utensils, X } from 'lucide-react'
 import { CLEANING_REPORT, CLEANING_CHECKLIST_ITEMS } from '../../constants'
 import { supabase } from '../../lib/supabase'
+import { useLanguage } from '../../i18n/LanguageContext'
 
 const ICONS = {
   'salon-sejour': Sofa,
@@ -11,14 +12,7 @@ const ICONS = {
   'cuisine-electromenagers': Utensils,
 }
 
-const timestampFormatter = new Intl.DateTimeFormat('fr-FR', {
-  day: 'numeric',
-  month: 'long',
-  hour: '2-digit',
-  minute: '2-digit',
-})
-
-function PhotoLightbox({ url, onClose }) {
+function PhotoLightbox({ url, onClose, alt }) {
   return (
     <div
       className="fixed inset-0 h-dvh w-screen z-[100] bg-midnight/80 backdrop-blur-sm flex items-center justify-center p-4"
@@ -33,7 +27,7 @@ function PhotoLightbox({ url, onClose }) {
       </button>
       <img
         src={url}
-        alt="Contrôle ménage"
+        alt={alt}
         onClick={(e) => e.stopPropagation()}
         className="max-w-full max-h-full rounded-xl object-contain"
       />
@@ -42,9 +36,17 @@ function PhotoLightbox({ url, onClose }) {
 }
 
 export default function CleaningReportCard({ villaSlug }) {
+  const { t, localeTag } = useLanguage()
   const [report, setReport] = useState(null)
   const [loading, setLoading] = useState(true)
   const [lightboxUrl, setLightboxUrl] = useState(null)
+
+  const timestampFormatter = new Intl.DateTimeFormat(localeTag, {
+    day: 'numeric',
+    month: 'long',
+    hour: '2-digit',
+    minute: '2-digit',
+  })
 
   useEffect(() => {
     let active = true
@@ -69,18 +71,16 @@ export default function CleaningReportCard({ villaSlug }) {
   }, [villaSlug])
 
   const checklist = report?.checklist || CLEANING_REPORT.checkpoints
-  const note = report?.note || CLEANING_REPORT.housekeeperNote
+  const note = report?.note || t('owner.cleaning.defaultNote')
   const photoUrls = report?.photo_urls || []
   const validatedLabel = report
-    ? `Contrôle validé — ${timestampFormatter.format(new Date(report.created_at))}`
-    : CLEANING_REPORT.validatedLabel
+    ? `${t('owner.cleaning.validatedPrefix')} — ${timestampFormatter.format(new Date(report.created_at))}`
+    : t('owner.cleaning.defaultValidatedLabel')
 
   return (
     <div className="bg-white rounded-2xl border border-midnight/5 shadow-sm p-6 md:p-8">
       <div className="flex items-center justify-between flex-wrap gap-3 mb-6">
-        <h2 className="font-serif text-xl text-midnight">
-          Rapport photo — Contrôle ménage
-        </h2>
+        <h2 className="font-serif text-xl text-midnight">{t('owner.cleaning.title')}</h2>
         {!loading && (
           <span className="inline-flex items-center gap-1.5 bg-olive/10 text-olive text-xs font-semibold px-3 py-1.5 rounded-full">
             <CheckCircle2 size={14} />
@@ -100,7 +100,7 @@ export default function CleaningReportCard({ villaSlug }) {
             >
               <img
                 src={url}
-                alt="Contrôle ménage"
+                alt={t('owner.cleaning.title')}
                 className="w-full h-full object-cover hover:scale-105 transition-transform"
               />
             </button>
@@ -119,12 +119,12 @@ export default function CleaningReportCard({ villaSlug }) {
               >
                 <Icon size={24} className={ok ? 'text-gold' : 'text-red-400'} />
                 <p className="text-xs font-semibold text-midnight leading-tight">
-                  {item.label}
+                  {t(`owner.cleaning.checklist.${item.id}`)}
                 </p>
                 <span
                   className={`text-[11px] font-medium ${ok ? 'text-olive' : 'text-red-500'}`}
                 >
-                  {ok ? 'Conforme' : 'À revoir'}
+                  {ok ? t('owner.cleaning.conform') : t('owner.cleaning.toReview')}
                 </span>
               </div>
             )
@@ -143,12 +143,12 @@ export default function CleaningReportCard({ villaSlug }) {
                 className="flex items-center justify-between gap-2 rounded-lg bg-linen/60 px-3 py-2"
               >
                 <span className="text-xs text-midnight/70 leading-tight">
-                  {item.label}
+                  {t(`owner.cleaning.checklist.${item.id}`)}
                 </span>
                 <span
                   className={`text-[10px] font-semibold shrink-0 ${ok ? 'text-olive' : 'text-red-500'}`}
                 >
-                  {ok ? 'Conforme' : 'À revoir'}
+                  {ok ? t('owner.cleaning.conform') : t('owner.cleaning.toReview')}
                 </span>
               </div>
             )
@@ -158,13 +158,17 @@ export default function CleaningReportCard({ villaSlug }) {
 
       <div className="bg-linen/60 rounded-xl p-4">
         <p className="text-xs uppercase tracking-wide text-midnight/50 font-semibold mb-1.5">
-          Note de l'intendant
+          {t('owner.cleaning.noteLabel')}
         </p>
         <p className="text-sm text-midnight/70 leading-relaxed">{note}</p>
       </div>
 
       {lightboxUrl && (
-        <PhotoLightbox url={lightboxUrl} onClose={() => setLightboxUrl(null)} />
+        <PhotoLightbox
+          url={lightboxUrl}
+          onClose={() => setLightboxUrl(null)}
+          alt={t('owner.cleaning.title')}
+        />
       )}
     </div>
   )

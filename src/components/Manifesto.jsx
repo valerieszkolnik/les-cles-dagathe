@@ -1,5 +1,6 @@
 import { Camera, Shirt, ShieldCheck, Wrench } from 'lucide-react'
-import { MANIFESTO_QUOTE, HOTEL_COMMITMENTS } from '../constants'
+import { HOTEL_COMMITMENTS } from '../constants'
+import { useLanguage } from '../i18n/LanguageContext'
 
 const ICONS = {
   'shooting-redaction': Camera,
@@ -9,22 +10,25 @@ const ICONS = {
 }
 
 export default function Manifesto() {
+  const { t } = useLanguage()
+
   return (
     <section className="bg-midnight text-white py-20 md:py-28">
       <div className="max-w-5xl mx-auto px-6">
         <div className="text-center mb-16">
           <p className="uppercase tracking-[0.25em] text-xs md:text-sm text-gold font-semibold mb-6">
-            L'Exigence Les Clés d'Agathé
+            {t('manifesto.kicker')}
           </p>
           <blockquote className="font-serif text-2xl md:text-3xl leading-snug max-w-2xl mx-auto">
-            "{MANIFESTO_QUOTE.text}"
+            "{t('manifesto.quote')}"
           </blockquote>
-          <p className="text-white/50 text-sm mt-5">— {MANIFESTO_QUOTE.author}</p>
+          <p className="text-white/50 text-sm mt-5">— {t('manifesto.author')}</p>
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {HOTEL_COMMITMENTS.map((commitment) => {
             const Icon = ICONS[commitment.id]
+            const copy = t(`manifesto.commitments.${commitment.id}`)
             return (
               <div
                 key={commitment.id}
@@ -34,10 +38,10 @@ export default function Manifesto() {
                   <Icon size={18} className="text-gold" />
                 </div>
                 <h3 className="font-serif text-base mb-2 min-h-[3.5rem]">
-                  {commitment.title}
+                  {copy.title}
                 </h3>
                 <p className="text-sm text-white/60 leading-relaxed">
-                  {commitment.description}
+                  {copy.description}
                 </p>
               </div>
             )

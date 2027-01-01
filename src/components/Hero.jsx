@@ -1,4 +1,8 @@
+import { useLanguage } from '../i18n/LanguageContext'
+
 export default function Hero() {
+  const { t } = useLanguage()
+
   return (
     <section className="relative overflow-hidden">
       <div
@@ -18,21 +22,20 @@ export default function Hero() {
 
       <div className="relative max-w-6xl mx-auto px-6 pt-20 pb-24 md:pt-32 md:pb-32 text-center">
         <p className="uppercase tracking-[0.25em] text-xs md:text-sm text-olive font-semibold mb-6">
-          Cap d'Agde · Conciergerie privée
+          {t('hero.kicker')}
         </p>
         <h1 className="font-serif text-4xl md:text-6xl leading-tight text-midnight max-w-3xl mx-auto">
-          L'art de valoriser votre résidence au Cap d'Agde
+          {t('hero.title')}
         </h1>
         <p className="mt-6 text-base md:text-lg text-midnight/70 max-w-xl mx-auto">
-          Gestion intégrale, sélection rigoureuse des voyageurs et conciergerie
-          privée 7j/7.
+          {t('hero.subtitle')}
         </p>
         <div className="mt-10">
           <a
             href="#simulateur"
             className="inline-block bg-gold hover:bg-gold/90 text-white font-semibold px-8 py-3.5 rounded-full shadow-md transition-colors"
           >
-            Simuler mes revenus
+            {t('hero.cta')}
           </a>
         </div>
       </div>
