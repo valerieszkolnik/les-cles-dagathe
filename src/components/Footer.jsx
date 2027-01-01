@@ -1,4 +1,5 @@
 import { BRAND_NAME, SEO_SECTORS, SEO_FOOTER_TEXT, NEIGHBORHOOD_PAGES } from '../constants'
+import { useLanguage } from '../i18n/LanguageContext'
 
 const NEIGHBORHOOD_SLUG_BY_NAME = NEIGHBORHOOD_PAGES.reduce(
   (acc, page) => ({ ...acc, [page.name]: page.slug }),
@@ -6,6 +7,8 @@ const NEIGHBORHOOD_SLUG_BY_NAME = NEIGHBORHOOD_PAGES.reduce(
 )
 
 export default function Footer({ onAdminAccess, onNeighborhoodAccess }) {
+  const { t } = useLanguage()
+
   return (
     <footer className="bg-midnight text-white/70 py-14">
       <div className="max-w-5xl mx-auto px-6">
@@ -48,7 +51,7 @@ export default function Footer({ onAdminAccess, onNeighborhoodAccess }) {
 
         <div className="flex items-center justify-between flex-wrap gap-3">
           <p className="text-xs text-white/40">
-            © {new Date().getFullYear()} {BRAND_NAME} — Conciergerie privée, Cap d'Agde
+            © {new Date().getFullYear()} {BRAND_NAME} — {t('marketing.footer.copyrightSuffix')}
           </p>
           <button
             type="button"

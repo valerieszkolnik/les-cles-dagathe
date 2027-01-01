@@ -365,6 +365,156 @@ export const TRANSLATIONS = {
         personalStay: 'Séjour personnel (vous)',
       },
     },
+    marketing: {
+      lifestyle: {
+        kicker: "L'Art de Vivre",
+        title: 'Conciergerie & expériences réservées',
+        experiences: {
+          'sortie-brescou': {
+            title: 'Sortie privée vers le Fort de Brescou',
+            description:
+              "Embarquement privatisé pour explorer l'îlot volcanique et son fort historique, au large du Cap d'Agde.",
+          },
+          'chef-prive-villa': {
+            title: 'Chef privé à la villa',
+            description:
+              'Un chef dresse une table gastronomique sur votre terrasse, au rythme de produits locaux et de saison.',
+          },
+          'accueil-caves-herault': {
+            title: "Accueil personnalisé & caves de l'Hérault",
+            description:
+              "Accueil en villa suivi d'une découverte des domaines viticoles confidentiels de l'arrière-pays héraultais.",
+          },
+        },
+      },
+      bestSellers: {
+        kicker: 'Nos Best-Sellers',
+        title: "Services d'Exception",
+        items: {
+          'transferts-prives': {
+            title: 'Transferts privés',
+            description: 'Gare TGV Agde / Aéroport Béziers',
+          },
+          'chef-prive-domicile': {
+            title: 'Chef privé à domicile',
+            description: 'Une table gastronomique sur votre terrasse',
+          },
+          'location-bateau-port': {
+            title: 'Location de bateau',
+            description: "Au Port du Cap d'Agde, avec ou sans skipper",
+          },
+          'courses-rangees': {
+            title: "Courses rangées avant l'arrivée",
+            description: 'Votre réfrigérateur garni à votre goût',
+          },
+          'baby-sitter': {
+            title: 'Baby-sitter de confiance',
+            description: "Une garde d'enfants vérifiée et discrète",
+          },
+          'massage-spa': {
+            title: 'Massage & Spa à la villa',
+            description: 'Un soin signature sans quitter la villa',
+          },
+        },
+      },
+      testimonials: {
+        kicker: 'Témoignages',
+        title: 'Des Souvenirs Précieux',
+        items: {
+          'mr-b-villa-saint-martin': {
+            quote:
+              'Le frigo était rempli à notre arrivée, exactement comme demandé. Une attention qui donne le ton de tout le séjour.',
+            author: 'Mr B.',
+            location: 'Villa Saint-Martin',
+          },
+          'mrs-d-bastide-richelieu': {
+            quote:
+              "Le dîner avec le chef privé restera le souvenir de nos vacances. Un service digne d'une grande maison.",
+            author: 'Mrs D.',
+            location: 'Bastide Richelieu',
+          },
+          'mr-l-penthouse-port': {
+            quote:
+              "L'application mobile a rendu chaque échange d'une fluidité remarquable, du code d'accès jusqu'aux extras réservés en un clic.",
+            author: 'Mr L.',
+            location: 'Le Port',
+          },
+        },
+      },
+      trust: {
+        kicker: 'Sérénité & Technologie',
+        title: "Une tranquillité d'esprit totale",
+        items: {
+          'photo-report': {
+            title: 'Rapport photo horodaté',
+            description:
+              'Après chaque ménage, recevez un reportage photo daté confirmant la propreté irréprochable de votre bien.',
+          },
+          'vip-concierge': {
+            title: 'Conciergerie VIP voyageurs',
+            description:
+              'Location de bateau, chef à domicile, courses livrées : une expérience sur-mesure pour vos locataires.',
+          },
+          'pool-upkeep': {
+            title: 'Entretien piscine & villa',
+            description:
+              "Suivi technique et entretien de la piscine et du jardin toute l'année, même hors saison.",
+          },
+        },
+      },
+      tiers: {
+        kicker: '3 Collections',
+        title: '3 Niveaux de Conciergerie',
+        highlightedBadge: 'Notre sélection',
+        cta: 'Estimer mes revenus',
+        payoutNote:
+          "Encaissement direct : vos loyers sont versés sur votre compte bancaire via Stripe Connect et les virements directs des plateformes, sans transit par un compte tiers. Les Clés d'Agathé facture uniquement sa prestation de conciergerie (25 % HT), encadrée par un mandat de prestation écrit.",
+        items: {
+          essentielle: {
+            name: 'Collection Essentielle',
+            tagline: "L'intendance qui protège votre bien",
+            features: [
+              'Ménage complet entre chaque séjour',
+              'Rapport photo après chaque passage',
+              'Sélection standard des voyageurs',
+              'Versements mensuels des revenus nets',
+            ],
+          },
+          signature: {
+            name: 'Collection Signature',
+            tagline: 'Notre niveau de gestion le plus demandé',
+            features: [
+              'Tout le niveau Essentielle, et :',
+              'Linge de maison 5 étoiles fourni',
+              'Intendance technique & piscine 7j/7',
+              'Shooting photo & rédaction sur-mesure',
+            ],
+          },
+          iconique: {
+            name: 'Collection Iconique',
+            tagline: 'Une conciergerie privée, sans compromis',
+            features: [
+              'Tout le niveau Signature, et :',
+              'Conciergerie VIP voyageurs dédiée',
+              'Accueil personnalisé à chaque arrivée',
+              'Conseiller patrimonial attitré',
+            ],
+          },
+        },
+        prestige: {
+          'caution-digitale': 'Caution digitale sécurisée',
+          'inventaire-photo':
+            'Inventaire photographique horodaté après chaque départ',
+          'intendance-hivernale': "Forfait d'intendance hivernale hors saison",
+          'clause-discretion': 'Clause de discrétion inscrite au mandat',
+          'equipe-locale':
+            "Équipe locale basée à l'année au Cap d'Agde (< 20 min)",
+        },
+      },
+      footer: {
+        copyrightSuffix: "Conciergerie privée, Cap d'Agde",
+      },
+    },
   },
 
   en: {
@@ -726,6 +876,156 @@ export const TRANSLATIONS = {
         personalStay: 'Personal stay (you)',
       },
     },
+    marketing: {
+      lifestyle: {
+        kicker: 'The Art of Living',
+        title: 'Concierge & exclusive experiences',
+        experiences: {
+          'sortie-brescou': {
+            title: 'Private trip to Fort Brescou',
+            description:
+              "Private boat departure to explore the volcanic island and its historic fort, off the coast of Cap d'Agde.",
+          },
+          'chef-prive-villa': {
+            title: 'Private chef at the villa',
+            description:
+              'A chef prepares a gourmet table on your terrace, built around local, seasonal produce.',
+          },
+          'accueil-caves-herault': {
+            title: 'Personal welcome & Hérault wine cellars',
+            description:
+              'An in-villa welcome followed by a visit to exclusive wine estates in the Hérault hinterland.',
+          },
+        },
+      },
+      bestSellers: {
+        kicker: 'Our Best-Sellers',
+        title: 'Exceptional Services',
+        items: {
+          'transferts-prives': {
+            title: 'Private transfers',
+            description: 'Agde TGV station / Béziers airport',
+          },
+          'chef-prive-domicile': {
+            title: 'Private chef at home',
+            description: 'A gourmet table on your terrace',
+          },
+          'location-bateau-port': {
+            title: 'Boat rental',
+            description: "At the Port of Cap d'Agde, with or without a skipper",
+          },
+          'courses-rangees': {
+            title: 'Groceries stocked before arrival',
+            description: 'Your fridge filled to your taste',
+          },
+          'baby-sitter': {
+            title: 'Trusted babysitting',
+            description: 'Vetted, discreet childcare',
+          },
+          'massage-spa': {
+            title: 'Massage & Spa at the villa',
+            description: 'A signature treatment without leaving the villa',
+          },
+        },
+      },
+      testimonials: {
+        kicker: 'Testimonials',
+        title: 'Cherished Memories',
+        items: {
+          'mr-b-villa-saint-martin': {
+            quote:
+              'The fridge was stocked on arrival, exactly as requested. A touch that set the tone for the whole stay.',
+            author: 'Mr B.',
+            location: 'Villa Saint-Martin',
+          },
+          'mrs-d-bastide-richelieu': {
+            quote:
+              'Dinner with the private chef will remain the highlight of our holiday. Service worthy of a grand house.',
+            author: 'Mrs D.',
+            location: 'Bastide Richelieu',
+          },
+          'mr-l-penthouse-port': {
+            quote:
+              'The mobile app made every exchange remarkably smooth, from the access code to booking extras in one click.',
+            author: 'Mr L.',
+            location: 'The Port',
+          },
+        },
+      },
+      trust: {
+        kicker: 'Peace of Mind & Technology',
+        title: 'Total peace of mind',
+        items: {
+          'photo-report': {
+            title: 'Timestamped photo report',
+            description:
+              'After every cleaning, receive a dated photo report confirming your property is spotless.',
+          },
+          'vip-concierge': {
+            title: 'VIP guest concierge',
+            description:
+              'Boat rental, private chef, grocery delivery: a bespoke experience for your guests.',
+          },
+          'pool-upkeep': {
+            title: 'Pool & villa upkeep',
+            description:
+              'Technical monitoring and upkeep of the pool and garden all year round, even off-season.',
+          },
+        },
+      },
+      tiers: {
+        kicker: '3 Collections',
+        title: '3 Concierge Tiers',
+        highlightedBadge: 'Our pick',
+        cta: 'Estimate my income',
+        payoutNote:
+          "Direct payouts: your rent is paid into your bank account via Stripe Connect and direct platform transfers, with no funds ever passing through a third-party account. Les Clés d'Agathé only charges for its concierge service (25% excl. VAT), under a written service agreement.",
+        items: {
+          essentielle: {
+            name: 'Essential Collection',
+            tagline: 'Upkeep that protects your property',
+            features: [
+              'Full cleaning between every stay',
+              'Photo report after every visit',
+              'Standard guest screening',
+              'Monthly net income payouts',
+            ],
+          },
+          signature: {
+            name: 'Signature Collection',
+            tagline: 'Our most requested management level',
+            features: [
+              'Everything in Essential, plus:',
+              '5-star linen provided',
+              'Technical & pool upkeep, 7 days a week',
+              'Bespoke photo shoot & copywriting',
+            ],
+          },
+          iconique: {
+            name: 'Iconic Collection',
+            tagline: 'Uncompromising private concierge',
+            features: [
+              'Everything in Signature, plus:',
+              'Dedicated VIP guest concierge',
+              'Personal welcome on every arrival',
+              'Dedicated wealth advisor',
+            ],
+          },
+        },
+        prestige: {
+          'caution-digitale': 'Secure digital deposit',
+          'inventaire-photo':
+            'Timestamped photo inventory after every departure',
+          'intendance-hivernale': 'Off-season winter upkeep package',
+          'clause-discretion': 'Discretion clause written into the agreement',
+          'equipe-locale':
+            "Local team based year-round in Cap d'Agde (< 20 min)",
+        },
+      },
+      footer: {
+        copyrightSuffix: "Private concierge, Cap d'Agde",
+      },
+    },
   },
 
   de: {
@@ -1085,6 +1385,155 @@ export const TRANSLATIONS = {
         confirmed: 'Bestätigt',
         unblockAria: 'Diesen Zeitraum freigeben',
         personalStay: 'Persönlicher Aufenthalt (Sie)',
+      },
+    },
+    marketing: {
+      lifestyle: {
+        kicker: 'Die Kunst des Lebens',
+        title: 'Concierge & exklusive Erlebnisse',
+        experiences: {
+          'sortie-brescou': {
+            title: 'Private Ausfahrt zum Fort Brescou',
+            description:
+              "Private Bootsfahrt zur Erkundung der vulkanischen Insel und ihres historischen Forts vor der Küste von Cap d'Agde.",
+          },
+          'chef-prive-villa': {
+            title: 'Privatkoch in der Villa',
+            description:
+              'Ein Koch bereitet ein gastronomisches Diner auf Ihrer Terrasse zu, mit lokalen, saisonalen Produkten.',
+          },
+          'accueil-caves-herault': {
+            title: 'Persönlicher Empfang & Weingüter im Hérault',
+            description:
+              'Empfang in der Villa mit anschließendem Besuch exklusiver Weingüter im Hinterland des Hérault.',
+          },
+        },
+      },
+      bestSellers: {
+        kicker: 'Unsere Bestseller',
+        title: 'Außergewöhnliche Leistungen',
+        items: {
+          'transferts-prives': {
+            title: 'Private Transfers',
+            description: 'TGV-Bahnhof Agde / Flughafen Béziers',
+          },
+          'chef-prive-domicile': {
+            title: 'Privatkoch zu Hause',
+            description: 'Ein gastronomisches Diner auf Ihrer Terrasse',
+          },
+          'location-bateau-port': {
+            title: 'Bootsverleih',
+            description: "Am Hafen von Cap d'Agde, mit oder ohne Skipper",
+          },
+          'courses-rangees': {
+            title: 'Eingeräumte Einkäufe vor Ankunft',
+            description: 'Ihr Kühlschrank nach Ihrem Geschmack gefüllt',
+          },
+          'baby-sitter': {
+            title: 'Vertrauenswürdige Kinderbetreuung',
+            description: 'Geprüfte, diskrete Kinderbetreuung',
+          },
+          'massage-spa': {
+            title: 'Massage & Spa in der Villa',
+            description: 'Eine Signature-Behandlung, ohne die Villa zu verlassen',
+          },
+        },
+      },
+      testimonials: {
+        kicker: 'Erfahrungsberichte',
+        title: 'Unvergessliche Erinnerungen',
+        items: {
+          'mr-b-villa-saint-martin': {
+            quote:
+              'Der Kühlschrank war bei unserer Ankunft gefüllt, genau wie gewünscht. Eine Aufmerksamkeit, die den Ton für den gesamten Aufenthalt vorgab.',
+            author: 'Mr B.',
+            location: 'Villa Saint-Martin',
+          },
+          'mrs-d-bastide-richelieu': {
+            quote:
+              'Das Abendessen mit dem Privatkoch bleibt die Erinnerung an unseren Urlaub. Ein Service, der eines großen Hauses würdig ist.',
+            author: 'Mrs D.',
+            location: 'Bastide Richelieu',
+          },
+          'mr-l-penthouse-port': {
+            quote:
+              'Die mobile App machte jeden Austausch bemerkenswert einfach, vom Zugangscode bis zur Buchung von Extras mit einem Klick.',
+            author: 'Mr L.',
+            location: 'Der Hafen',
+          },
+        },
+      },
+      trust: {
+        kicker: 'Gelassenheit & Technologie',
+        title: 'Vollkommene Gelassenheit',
+        items: {
+          'photo-report': {
+            title: 'Datierter Fotobericht',
+            description:
+              'Nach jeder Reinigung erhalten Sie einen datierten Fotobericht, der die makellose Sauberkeit Ihrer Immobilie bestätigt.',
+          },
+          'vip-concierge': {
+            title: 'VIP-Concierge für Gäste',
+            description:
+              'Bootsverleih, Privatkoch, Einkaufslieferung: ein maßgeschneidertes Erlebnis für Ihre Gäste.',
+          },
+          'pool-upkeep': {
+            title: 'Pool- & Villa-Pflege',
+            description:
+              'Technische Überwachung und Pflege von Pool und Garten das ganze Jahr über, auch außerhalb der Saison.',
+          },
+        },
+      },
+      tiers: {
+        kicker: '3 Kollektionen',
+        title: '3 Concierge-Stufen',
+        highlightedBadge: 'Unsere Empfehlung',
+        cta: 'Einnahmen schätzen',
+        payoutNote:
+          "Direkte Auszahlung: Ihre Miete wird über Stripe Connect und direkte Überweisungen der Plattformen auf Ihr Bankkonto ausgezahlt, ohne dass Gelder über ein Drittkonto laufen. Les Clés d'Agathé berechnet ausschließlich die Concierge-Leistung (25 % zzgl. MwSt.), geregelt durch einen schriftlichen Dienstleistungsvertrag.",
+        items: {
+          essentielle: {
+            name: 'Kollektion Essentiell',
+            tagline: 'Die Betreuung, die Ihre Immobilie schützt',
+            features: [
+              'Vollständige Reinigung zwischen jedem Aufenthalt',
+              'Fotobericht nach jedem Besuch',
+              'Standard-Gästeauswahl',
+              'Monatliche Auszahlung der Nettoeinnahmen',
+            ],
+          },
+          signature: {
+            name: 'Kollektion Signature',
+            tagline: 'Unsere gefragteste Verwaltungsstufe',
+            features: [
+              'Alles aus Essentiell, und:',
+              '5-Sterne-Bettwäsche inklusive',
+              'Technische Betreuung & Pool, 7 Tage die Woche',
+              'Maßgeschneidertes Fotoshooting & Texterstellung',
+            ],
+          },
+          iconique: {
+            name: 'Kollektion Iconique',
+            tagline: 'Ein kompromissloser privater Concierge-Service',
+            features: [
+              'Alles aus Signature, und:',
+              'Eigener VIP-Concierge für Gäste',
+              'Persönlicher Empfang bei jeder Ankunft',
+              'Fester Vermögensberater',
+            ],
+          },
+        },
+        prestige: {
+          'caution-digitale': 'Sichere digitale Kaution',
+          'inventaire-photo': 'Datiertes Fotoinventar nach jeder Abreise',
+          'intendance-hivernale': 'Winterbetreuungspaket außerhalb der Saison',
+          'clause-discretion': 'Diskretionsklausel im Mandat festgehalten',
+          'equipe-locale':
+            "Lokales Team, ganzjährig vor Ort in Cap d'Agde (< 20 Min.)",
+        },
+      },
+      footer: {
+        copyrightSuffix: "Private Concierge, Cap d'Agde",
       },
     },
   },

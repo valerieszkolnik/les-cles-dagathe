@@ -1,5 +1,6 @@
 import { Sailboat, ChefHat, Wine } from 'lucide-react'
 import { LIFESTYLE_EXPERIENCES } from '../constants'
+import { useLanguage } from '../i18n/LanguageContext'
 
 const ICONS = {
   'sortie-brescou': Sailboat,
@@ -17,21 +18,24 @@ const GRADIENTS = {
 }
 
 export default function LifestyleConcierge() {
+  const { t } = useLanguage()
+
   return (
     <section id="services-vip" className="py-20 md:py-28 scroll-mt-20">
       <div className="max-w-6xl mx-auto px-6">
         <div className="text-center mb-14">
           <p className="uppercase tracking-[0.25em] text-xs md:text-sm text-olive font-semibold mb-4">
-            L'Art de Vivre
+            {t('marketing.lifestyle.kicker')}
           </p>
           <h2 className="font-serif text-3xl md:text-4xl text-midnight">
-            Conciergerie & expériences réservées
+            {t('marketing.lifestyle.title')}
           </h2>
         </div>
 
         <div className="grid md:grid-cols-3 gap-6">
           {LIFESTYLE_EXPERIENCES.map((experience) => {
             const Icon = ICONS[experience.id]
+            const copy = t(`marketing.lifestyle.experiences.${experience.id}`)
             return (
               <div
                 key={experience.id}
@@ -47,10 +51,10 @@ export default function LifestyleConcierge() {
                 </div>
                 <div className="p-6">
                   <h3 className="font-serif text-lg text-midnight mb-2">
-                    {experience.title}
+                    {copy.title}
                   </h3>
                   <p className="text-sm text-midnight/65 leading-relaxed">
-                    {experience.description}
+                    {copy.description}
                   </p>
                 </div>
               </div>
