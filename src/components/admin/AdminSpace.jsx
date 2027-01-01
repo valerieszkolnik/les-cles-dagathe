@@ -4,11 +4,13 @@ import { BRAND_NAME, ADMIN_PIN } from '../../constants'
 import CreateStayTab from './CreateStayTab'
 import ExtrasValidationTab from './ExtrasValidationTab'
 import CleaningReportTab from './CleaningReportTab'
+import MandatePdfTab from './MandatePdfTab'
 
 const TABS = [
   { id: 'create-stay', label: 'Créer séjour' },
   { id: 'extras', label: 'Extras VIP' },
   { id: 'cleaning', label: 'Ménage' },
+  { id: 'mandate', label: 'Mandat PDF' },
 ]
 
 function PinGate({ onUnlock, onBack }) {
@@ -120,6 +122,7 @@ export default function AdminSpace({ onBack }) {
           {activeTab === 'create-stay' && <CreateStayTab />}
           {activeTab === 'extras' && <ExtrasValidationTab />}
           {activeTab === 'cleaning' && <CleaningReportTab />}
+          {activeTab === 'mandate' && <MandatePdfTab />}
         </div>
       </div>
     </div>
