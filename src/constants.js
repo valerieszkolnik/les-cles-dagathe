@@ -1,6 +1,13 @@
 export const BRAND_NAME = "Les Clés d'Agathé"
 export const CONTACT_EMAIL = "contact@lesclesdagathe.fr"
 
+// TODO: remplacer par les URL réelles des pages une fois créées
+export const SOCIAL_LINKS = {
+  facebook: "#",
+  instagram: "#",
+  linkedin: "#",
+}
+
 export const EMAILJS_CONFIG = {
   serviceId: "service_623ltbh",
   adminTemplateId: "template_gdo3ix3",

@@ -1,4 +1,11 @@
-import { BRAND_NAME, SEO_SECTORS, SEO_FOOTER_TEXT, NEIGHBORHOOD_PAGES } from '../constants'
+import { Facebook, Instagram, Linkedin } from 'lucide-react'
+import {
+  BRAND_NAME,
+  SEO_SECTORS,
+  SEO_FOOTER_TEXT,
+  NEIGHBORHOOD_PAGES,
+  SOCIAL_LINKS,
+} from '../constants'
 import { useLanguage } from '../i18n/LanguageContext'
 
 const NEIGHBORHOOD_SLUG_BY_NAME = NEIGHBORHOOD_PAGES.reduce(
@@ -50,9 +57,40 @@ export default function Footer({ onAdminAccess, onNeighborhoodAccess }) {
         <p className="text-sm leading-relaxed max-w-2xl mb-8">{SEO_FOOTER_TEXT}</p>
 
         <div className="flex items-center justify-between flex-wrap gap-3">
-          <p className="text-xs text-white/40">
-            © {new Date().getFullYear()} {BRAND_NAME} — {t('marketing.footer.copyrightSuffix')}
-          </p>
+          <div className="flex items-center flex-wrap gap-4">
+            <p className="text-xs text-white/40">
+              © {new Date().getFullYear()} {BRAND_NAME} — {t('marketing.footer.copyrightSuffix')}
+            </p>
+            <div className="flex items-center gap-3">
+              <a
+                href={SOCIAL_LINKS.facebook}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Facebook"
+                className="text-white/40 hover:text-gold transition-colors"
+              >
+                <Facebook size={16} />
+              </a>
+              <a
+                href={SOCIAL_LINKS.instagram}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Instagram"
+                className="text-white/40 hover:text-gold transition-colors"
+              >
+                <Instagram size={16} />
+              </a>
+              <a
+                href={SOCIAL_LINKS.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+                className="text-white/40 hover:text-gold transition-colors"
+              >
+                <Linkedin size={16} />
+              </a>
+            </div>
+          </div>
           <button
             type="button"
             onClick={onAdminAccess}
