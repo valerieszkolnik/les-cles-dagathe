@@ -28,8 +28,10 @@ const fieldClass =
 const labelClass =
   'block text-[11px] font-semibold uppercase tracking-[0.18em] text-midnight/60 mb-2'
 
-export default function RevenueSimulator() {
-  const [neighborhoodId, setNeighborhoodId] = useState(NEIGHBORHOODS[0].id)
+export default function RevenueSimulator({ initialNeighborhoodId }) {
+  const [neighborhoodId, setNeighborhoodId] = useState(
+    initialNeighborhoodId || NEIGHBORHOODS[0].id,
+  )
   const [propertyTypeId, setPropertyTypeId] = useState(PROPERTY_TYPES[0].id)
   const [capacity, setCapacity] = useState(4)
   const [periodId, setPeriodId] = useState(SEASON_PERIODS[1].id)

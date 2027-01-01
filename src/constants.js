@@ -517,3 +517,91 @@ export const CLEANING_CHECKLIST_ITEMS = [
   { id: 'suite-parentale', label: 'Suite parentale' },
   { id: 'cuisine-electromenagers', label: 'Cuisine & Électroménagers' },
 ]
+
+export const NEIGHBORHOOD_PAGES = [
+  {
+    slug: 'mont-saint-martin',
+    neighborhoodId: 'mont-saint-martin',
+    name: 'Mont Saint-Martin',
+    h1: 'Conciergerie & Gestion Villa — Mont Saint-Martin, Cap d\'Agde',
+    subtitle:
+      "Le secteur le plus recherché du Cap d'Agde, entre villas de prestige et panorama absolu sur le Fort de Brescou.",
+    intro:
+      "Perché sur les hauteurs du Cap d'Agde, Mont Saint-Martin concentre les villas avec piscine les plus recherchées du littoral agathois. Vue imprenable sur le Fort de Brescou et la Méditerranée, calme résidentiel préservé, proximité immédiate des plages : ce secteur attire une clientèle exigeante prête à payer le prix fort pour une conciergerie irréprochable. Notre équipe locale assure une intendance technique et piscine 7j/7, condition indispensable pour préserver la valeur locative de ces biens d'exception.",
+    avgNightlyRate: 425,
+    avgOccupancyRate: 0.82,
+    highlights: [
+      'Intendance piscine et jardin paysager toute l\'année',
+      'Clientèle internationale haut de gamme, sélection rigoureuse',
+      'Vue Fort de Brescou valorisée dans chaque annonce',
+    ],
+  },
+  {
+    slug: 'la-conque',
+    neighborhoodId: 'la-conque',
+    name: 'La Conque & Falaises',
+    h1: "Conciergerie Privée — Falaises de la Conque & Plage Noire",
+    subtitle:
+      "Un secteur confidentiel au caractère volcanique unique, entre crique de sable noir et falaises sauvages.",
+    intro:
+      "La Conque offre un paysage unique sur le littoral agathois : falaises volcaniques, crique de sable noir et couchers de soleil face au Fort de Brescou. Ce secteur préservé séduit les voyageurs en quête d'authenticité et de calme, loin de l'agitation du centre. La gestion locative y exige une connaissance fine du terrain : accès parfois escarpés, villas avec vue dégagée, et une clientèle qui recherche l'intimité avant tout. Notre intendance locale basée à l'année garantit une réactivité immédiate sur ce secteur moins dense.",
+    avgNightlyRate: 415,
+    avgOccupancyRate: 0.78,
+    highlights: [
+      'Secteur confidentiel, faible densité locative concurrente',
+      'Argument photo fort : crique de sable noir et falaises',
+      'Accompagnement personnalisé pour les accès spécifiques du secteur',
+    ],
+  },
+  {
+    slug: 'richelieu',
+    neighborhoodId: 'richelieu',
+    name: 'Richelieu',
+    h1: 'Gestion Locative Haut de Gamme — Plage Richelieu, Cap d\'Agde',
+    subtitle:
+      "Bastides et villas de caractère à deux pas de la plage, dans un quartier résidentiel calme et arboré.",
+    intro:
+      "Richelieu conjugue accès direct à la plage et tranquillité résidentielle, dans un écrin de pins centenaires très prisé des familles comme des investisseurs. Les bastides et villas du secteur bénéficient d'un jardin paysager et d'une piscine privée, des atouts qui se valorisent fortement en gestion saisonnière. Notre sélection rigoureuse des voyageurs et notre linge de maison 5 étoiles permettent de positionner ces biens sur le segment haut de gamme de la location Cap d'Agde.",
+    avgNightlyRate: 390,
+    avgOccupancyRate: 0.75,
+    highlights: [
+      'Accès plage à pied, argument locatif majeur',
+      'Jardins paysagés et piscines privées à mettre en valeur',
+      'Positionnement tarifaire haut de gamme assumé',
+    ],
+  },
+  {
+    slug: 'rochelongue',
+    neighborhoodId: 'rochelongue',
+    name: 'Rochelongue',
+    h1: 'Conciergerie Familiale & Villas — Rochelongue, Cap d\'Agde',
+    subtitle:
+      "Le secteur familial par excellence : plages de sable fin, commerces de proximité et villas conviviales.",
+    intro:
+      "Rochelongue est le quartier préféré des familles au Cap d'Agde : plages de sable fin aménagées, commerces et restaurants accessibles à pied, ambiance conviviale toute l'année. Les maisons et villas du secteur, souvent dotées d'un jardin clos, se louent particulièrement bien en juillet-août auprès des familles avec enfants. Une gestion locative saisonnière bien calibrée et un ménage irréprochable entre chaque séjour sont les clés de la satisfaction voyageur sur ce secteur à forte rotation estivale.",
+    avgNightlyRate: 213,
+    avgOccupancyRate: 0.80,
+    highlights: [
+      'Forte demande familiale en haute saison',
+      'Plages aménagées et commerces accessibles à pied',
+      'Rotation estivale soutenue, ménage et intendance réactifs',
+    ],
+  },
+  {
+    slug: 'le-port',
+    neighborhoodId: 'port-marinas',
+    name: 'Le Port / Marinas',
+    h1: "Intendance & Gestion — Le Port, Marinas & Île des Loisirs",
+    subtitle:
+      "Le cœur animé du Cap d'Agde : ponton privé, marinas et proximité immédiate de l'Île des Loisirs.",
+    intro:
+      "Le Port du Cap d'Agde et ses marinas attirent une clientèle de plaisanciers et de vacanciers actifs, séduits par la proximité de l'Île des Loisirs et des commerces du front de mer. Les résidences avec ponton privé ou vue marina constituent un segment à part, où la location de bateau et les services de conciergerie nautique font toute la différence. Une gestion locative dynamique, appuyée sur une distribution multi-plateformes, permet de maximiser le taux d'occupation de ces biens très demandés en saison.",
+    avgNightlyRate: 204,
+    avgOccupancyRate: 0.77,
+    highlights: [
+      'Ponton privé et vue marina, argument différenciant fort',
+      'Proximité Île des Loisirs et vie nocturne du Port',
+      'Conciergerie nautique : location de bateau en un clic',
+    ],
+  },
+]

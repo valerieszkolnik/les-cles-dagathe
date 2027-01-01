@@ -15,19 +15,43 @@ import BottomTabBar from './components/BottomTabBar'
 import GuestSpace from './components/guest/GuestSpace'
 import OwnerSpace from './components/owner/OwnerSpace'
 import AdminSpace from './components/admin/AdminSpace'
+import NeighborhoodPage from './components/NeighborhoodPage'
+import { NEIGHBORHOOD_PAGES } from './constants'
+
+function getUrlParam(name) {
+  if (typeof window === 'undefined') return null
+  return new URLSearchParams(window.location.search).get(name)
+}
 
 function getInitialView() {
-  if (typeof window === 'undefined') return 'vitrine'
-  const hasStayLink = new URLSearchParams(window.location.search).has('sejour')
-  return hasStayLink ? 'guest' : 'vitrine'
+  if (getUrlParam('sejour')) return 'guest'
+  if (getUrlParam('quartier')) return 'neighborhood'
+  return 'vitrine'
 }
 
 export default function App() {
   const [view, setView] = useState(getInitialView)
+  const [neighborhoodSlug, setNeighborhoodSlug] = useState(() => getUrlParam('quartier'))
 
   const handleNavigate = (nextView) => {
     setView(nextView)
     window.scrollTo(0, 0)
+    if (nextView !== 'neighborhood' && typeof window !== 'undefined') {
+      const url = new URL(window.location.href)
+      url.search = ''
+      window.history.replaceState(null, '', url)
+    }
+  }
+
+  const handleOpenNeighborhood = (slug) => {
+    setNeighborhoodSlug(slug)
+    setView('neighborhood')
+    window.scrollTo(0, 0)
+    if (typeof window !== 'undefined') {
+      const url = new URL(window.location.href)
+      url.search = `?quartier=${slug}`
+      window.history.pushState(null, '', url)
+    }
   }
 
   if (view === 'guest') {
@@ -52,6 +76,27 @@ export default function App() {
     return <AdminSpace onBack={() => handleNavigate('vitrine')} />
   }
 
+  if (view === 'neighborhood') {
+    const page =
+      NEIGHBORHOOD_PAGES.find((p) => p.slug === neighborhoodSlug) ||
+      NEIGHBORHOOD_PAGES[0]
+
+    return (
+      <div className="min-h-screen bg-linen pb-20 md:pb-0">
+        <Header
+          onGuestAccess={() => handleNavigate('guest')}
+          onOwnerAccess={() => handleNavigate('owner')}
+        />
+        <NeighborhoodPage page={page} onBack={() => handleNavigate('vitrine')} />
+        <Footer
+          onAdminAccess={() => handleNavigate('admin')}
+          onNeighborhoodAccess={handleOpenNeighborhood}
+        />
+        <BottomTabBar activeView="vitrine" onNavigate={handleNavigate} />
+      </div>
+    )
+  }
+
   return (
     <div className="min-h-screen bg-linen pb-20 md:pb-0">
       <Header
@@ -68,7 +113,10 @@ export default function App() {
       <TrustSection />
       <ConciergeTiers />
       <JoinCollection />
-      <Footer onAdminAccess={() => handleNavigate('admin')} />
+      <Footer
+        onAdminAccess={() => handleNavigate('admin')}
+        onNeighborhoodAccess={handleOpenNeighborhood}
+      />
       <BottomTabBar activeView={view} onNavigate={handleNavigate} />
     </div>
   )

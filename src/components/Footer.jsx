@@ -1,6 +1,11 @@
-import { BRAND_NAME, SEO_SECTORS, SEO_FOOTER_TEXT } from '../constants'
+import { BRAND_NAME, SEO_SECTORS, SEO_FOOTER_TEXT, NEIGHBORHOOD_PAGES } from '../constants'
 
-export default function Footer({ onAdminAccess }) {
+const NEIGHBORHOOD_SLUG_BY_NAME = NEIGHBORHOOD_PAGES.reduce(
+  (acc, page) => ({ ...acc, [page.name]: page.slug }),
+  {},
+)
+
+export default function Footer({ onAdminAccess, onNeighborhoodAccess }) {
   return (
     <footer className="bg-midnight text-white/70 py-14">
       <div className="max-w-5xl mx-auto px-6">
@@ -9,14 +14,34 @@ export default function Footer({ onAdminAccess }) {
         </p>
 
         <div className="flex flex-wrap gap-2 mb-5">
-          {SEO_SECTORS.map((sector) => (
-            <span
-              key={sector}
-              className="text-xs text-white/70 border border-white/15 rounded-full px-3 py-1.5"
-            >
-              {sector}
-            </span>
-          ))}
+          {SEO_SECTORS.map((sector) => {
+            const slug = NEIGHBORHOOD_SLUG_BY_NAME[sector]
+
+            if (!slug) {
+              return (
+                <span
+                  key={sector}
+                  className="text-xs text-white/70 border border-white/15 rounded-full px-3 py-1.5"
+                >
+                  {sector}
+                </span>
+              )
+            }
+
+            return (
+              <a
+                key={sector}
+                href={`?quartier=${slug}`}
+                onClick={(e) => {
+                  e.preventDefault()
+                  onNeighborhoodAccess(slug)
+                }}
+                className="text-xs text-white/70 border border-white/15 rounded-full px-3 py-1.5 hover:border-gold hover:text-gold transition-colors"
+              >
+                {sector}
+              </a>
+            )
+          })}
         </div>
 
         <p className="text-sm leading-relaxed max-w-2xl mb-8">{SEO_FOOTER_TEXT}</p>
