@@ -60,7 +60,7 @@ export default function JoinCollection() {
           ))}
         </div>
 
-        <div className="max-w-3xl mx-auto">
+        <div id="faq" className="max-w-3xl mx-auto scroll-mt-20">
           <h3 className="font-serif text-2xl text-midnight text-center mb-8">
             Questions fréquentes
           </h3>

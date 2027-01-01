@@ -164,7 +164,7 @@ export default function PropertyCollection() {
   const [selected, setSelected] = useState(null)
 
   return (
-    <section id="collection" className="py-20 md:py-28">
+    <section id="collection" className="py-20 md:py-28 scroll-mt-20">
       <div className="max-w-6xl mx-auto px-6">
         <div className="text-center mb-14">
           <p className="uppercase tracking-[0.25em] text-xs md:text-sm text-olive font-semibold mb-4">

@@ -11,25 +11,41 @@ import TrustSection from './components/TrustSection'
 import ConciergeTiers from './components/ConciergeTiers'
 import JoinCollection from './components/JoinCollection'
 import Footer from './components/Footer'
+import BottomTabBar from './components/BottomTabBar'
 import GuestSpace from './components/guest/GuestSpace'
 import OwnerSpace from './components/owner/OwnerSpace'
 
 export default function App() {
   const [view, setView] = useState('vitrine')
 
+  const handleNavigate = (nextView) => {
+    setView(nextView)
+    window.scrollTo(0, 0)
+  }
+
   if (view === 'guest') {
-    return <GuestSpace onBack={() => setView('vitrine')} />
+    return (
+      <div className="pb-20 md:pb-0">
+        <GuestSpace onBack={() => handleNavigate('vitrine')} />
+        <BottomTabBar activeView={view} onNavigate={handleNavigate} />
+      </div>
+    )
   }
 
   if (view === 'owner') {
-    return <OwnerSpace onBack={() => setView('vitrine')} />
+    return (
+      <div className="pb-20 md:pb-0">
+        <OwnerSpace onBack={() => handleNavigate('vitrine')} />
+        <BottomTabBar activeView={view} onNavigate={handleNavigate} />
+      </div>
+    )
   }
 
   return (
-    <div className="min-h-screen bg-linen">
+    <div className="min-h-screen bg-linen pb-20 md:pb-0">
       <Header
-        onGuestAccess={() => setView('guest')}
-        onOwnerAccess={() => setView('owner')}
+        onGuestAccess={() => handleNavigate('guest')}
+        onOwnerAccess={() => handleNavigate('owner')}
       />
       <Hero />
       <PropertyCollection />
@@ -42,6 +58,7 @@ export default function App() {
       <ConciergeTiers />
       <JoinCollection />
       <Footer />
+      <BottomTabBar activeView={view} onNavigate={handleNavigate} />
     </div>
   )
 }
